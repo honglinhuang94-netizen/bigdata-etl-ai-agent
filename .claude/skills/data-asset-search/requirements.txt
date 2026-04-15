@@ -1,0 +1,4 @@
+# 数据库
+pymysql>=1.1.0
+# 从 skills/data-asset-search/.env 加载环境变量（可选但推荐）
+python-dotenv>=1.0.0

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -rf \"E:/AI_project/AI_BIGDATA_OUT/.claude/skills/data-asset-search/backend/__pycache__\" \"E:/AI_project/AI_BIGDATA_OUT/.claude/skills/data-asset-search/scripts/__pycache__\" \"E:/AI_project/AI_BIGDATA_OUT/.claude/skills/data-asset-search/scripts/intent/__pycache__\")",
+      "Bash(rm -f \"E:/AI_project/AI_BIGDATA_OUT/.claude/skills/data-asset-search/scripts/intent/config.yaml\" \"E:/AI_project/AI_BIGDATA_OUT/.claude/skills/data-asset-search/data/query_history.json\")"
+    ]
+  }
+}
