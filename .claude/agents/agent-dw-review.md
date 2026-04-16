@@ -94,7 +94,7 @@ previous_blockers:
 | **N-01** | 表名符合分层命名格式 |
 | **N-02** | 业务域/主题域缩写字典内 |
 | **D-02** | 维度表须在 DIM 层 |
-| **F-01** | 包含 etl_create_time、etl_update_time |
+| **F-01** | 包含 etl_update_time（etl_create_time 按需） |
 | **F-02** | 包含 is_deleted |
 | **F-03** | 字段命名符合后缀规范 |
 | **F-04** | 金额类字段须 decimal |

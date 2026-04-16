@@ -65,10 +65,10 @@
 | 模型与主键 | M-01 / M-02 / M-03 | dw-common.md §四 |
 | SQL 质量 | Q-01 / Q-02 / Q-03 | dw-common.md §四 |
 | 同步与查询 | S-01 / S-02 | dw-common.md §一.1 |
-| 环境与参数化 | E-01 / E-02 / E-03 | dw-common.md §六 |
+| 环境与参数化 | E-01 / E-02 / E-03 | dw-common.md §七 |
 | 分区命名 | P-01 | dw-common.md §五 |
-| 数据质量 | DQC-01 / DQC-02 | dw-common.md §七 |
-| 变更规范 | C-01 / C-02 / C-03 | dw-common.md §八 |
+| 数据质量 | DQC-01 / DQC-02 | dw-common.md §八 |
+| 变更规范 | C-01 / C-02 / C-03 | dw-common.md §九 |
 
 详细规则内容与校验逻辑见 [dw-review-rules.md](../rules/dw-review-rules.md)。
 

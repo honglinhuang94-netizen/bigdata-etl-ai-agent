@@ -23,7 +23,7 @@
 
 ## 字段与审计规范
 
-- [ ] F-01: 所有表包含 `etl_create_time` 与 `etl_update_time`（dw-common.md §三.3）
+- [ ] F-01: 所有表包含 `etl_update_time`（etl_create_time 按需使用）（dw-common.md §三.3）
 - [ ] F-02: 所有表包含 `is_deleted` 逻辑删除位，默认 0（dw-common.md §三.3）
 - [ ] P-01: 分区字段须为 `part_ymd` / `part_ym` / `part_yw`（dw-common.md §五）
 - [ ] F-06: 日期类字段（_dt）须 string(yyyyMMdd)，禁止 date/int（dw-common.md §三.4）
@@ -39,9 +39,9 @@
 ## SQL 质量
 
 - [ ] Q-01: 比率计算须 NULLIF 防除零（dw-common.md §四）
-- [ ] F-05: 禁止 SELECT *；分区字段须显式列出（dw-common.md §三.1）
-- [ ] E-01: 禁止硬编码库名，须使用 `${db_xxx}` 变量（dw-common.md §六.1）
-- [ ] E-02: 增量分区过滤须使用 `${bizdate}` 等业务日期参数（dw-common.md §六.3）
+- [ ] F-05: 禁止 SELECT *；分区字段须显式列出（dw-common.md §十.2）
+- [ ] E-01: 禁止硬编码库名，须使用 `${db_xxx}` 变量（dw-common.md §七.1）
+- [ ] E-02: 增量分区过滤须使用 `${bizdate}` 等业务日期参数（dw-common.md §七.3）
 - [ ] Q-03: 同一源表建议单次扫描，复用 CTE（dw-common.md §四）
 
 ## 同步与查询规范
@@ -51,5 +51,5 @@
 
 ## 变更规范
 
-- [ ] C-02: 存量变更优先 ALTER，避免删表重建（dw-common.md §八.1）
-- [ ] C-03: 新增字段建议可 NULL 或提供默认值以兼容存量（dw-common.md §八.3）
+- [ ] C-02: 存量变更优先 ALTER，避免删表重建（dw-common.md §九.1）
+- [ ] C-03: 新增字段建议可 NULL 或提供默认值以兼容存量（dw-common.md §九.3）
