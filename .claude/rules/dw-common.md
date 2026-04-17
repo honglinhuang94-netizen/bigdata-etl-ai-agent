@@ -1,5 +1,5 @@
 # 数仓智能建设系统 强制通用规范
-> version: 0.1.4
+> version: 0.1.5
 > 生效时间: 2026-04-17
 > 适用范围: 全系统需求分析、数仓建模、SQL开发、规范审查全流程，所有动作必须严格遵守，无例外场景
 
@@ -135,9 +135,8 @@ ODS、DIM、DWD、DWS、DM（固定不变，无自定义）
 | 字段名 | 字段类型 | 非空 | 业务含义 |
 |--------|----------|------|----------|
 | etl_update_time | datetime/timestamp | 是 | 数据最后更新时间，默认当前时间 |
-| is_deleted | tinyint/boolean | 是 | 逻辑删除位，0=未删除，1=已删除，默认0 |
 
-其他审计字段（create_date、create_by、last_update_date、last_updated_by、source_system 等）按业务表需求使用。
+其他审计字段（create_date、create_by、last_update_date、last_updated_by、source_system、is_deleted 等）按业务表需求使用。
 
 ### 3.4 数据类型标准
 | 字段类型 | 推荐类型 | 说明 |
