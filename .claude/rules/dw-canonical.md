@@ -100,8 +100,8 @@
 
 | 用途 | 路径 | 版本 |
 |------|------|------|
-| 需求分析报告模板 | `.claude/templates/requirement-report.md` | `0.1.x` |
-| 数仓设计模板 | `.claude/templates/modeling-report.md` | `0.4.0` |
+| 需求分析报告模板 | `.claude/templates/requirement-report.md` | `0.1.7` |
+| 数仓设计模板 | `.claude/templates/modeling-report.md` | `0.4.1` |
 | DDL 文件头模板 | `.claude/templates/ddl-header.md` | `0.1.x` |
 | StarRocks DDL 头模板 | `.claude/templates/starrocks-ddl-header.md` | `0.1.0` |
 | Hologres DDL 头模板（含内部表+外表） | `.claude/templates/holo-ddl-header.md` | `0.2.0` |
