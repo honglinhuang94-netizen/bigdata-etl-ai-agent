@@ -6,8 +6,8 @@ description: |
   模式：full（全量）与 verify-fix（仅复核已记录 Blocker，正式满足门禁条件见流程政策 §3.1）。
   触发：dw-model 落地 ddl 后阶段一；dw-dev 写入/变更 ETL 或查询后须同轮阶段二且第一次须 full（§5.1）；用户「检查规范」「全量审查」。
   规则 ID 唯一数据源：dw-review-rules.md（含 §四、§4.5）。
-version: "0.4.0"
-last_updated: 2026-04-14
+version: "0.4.1"
+last_updated: 2026-04-17
 ---
 
 > 多角色：默认由 **[agent-dw-review.md](../../agents/agent-dw-review.md)** 执行；Claude Code **`name`：`agent_dw_review`**。
@@ -34,7 +34,7 @@ last_updated: 2026-04-14
 
 | 阶段 | 何时 | 规则范围 |
 |------|------|----------|
-| **阶段一** | `src/ddl.sql` 首次落地后**自动**；或仅有设计+DDL 时用户触发 | 见 **dw-review-rules.md §4.1**（ST-01 仅 DDL 侧；D-01/D-03 等列「留待阶段二」） |
+| **阶段一** | `src/*_DDL.sql`（HIVE/MC/STARROCKS/HOLO）首次落地后**自动**；或仅有设计+DDL 时用户触发 | 见 **dw-review-rules.md §4.1**（ST-01 仅 DDL 侧；D-01/D-03 等列「留待阶段二」） |
 | **阶段二** | 已存在 `*_etl.sql` 或 `查询.sql` 且用户要全量检查；或 **dw-dev** 写入/变更后（同轮第一次须 **full**） | **§一、§二 全文**；ST-01 含 ETL 加工逻辑 |
 
 **判定当前阶段**：
@@ -48,7 +48,7 @@ last_updated: 2026-04-14
 
 ## 审查前校验（防自循环；**full 与 verify-fix 均建议执行**）
 
-1. **读取**当前 `数仓设计.md`、`src/ddl.sql`、`审查报告.md`；阶段二另读相关 `*_etl.sql`、`查询.sql`。  
+1. **读取**当前 `数仓设计.md`、`src/*_DDL.sql`（HIVE/MC/STARROCKS/HOLO）、`审查报告.md`；阶段二另读相关 `*_etl.sql`、`查询.sql`。  
 2. **对比**历史 Blocker 与**当前文件**（grep/定位行号），区分「已修正」「仍失败」「误判」。  
 3. **verify-fix** 不得把**已在上游修正**的旧描述重复报为 Blocker。  
 4. **停损**：单次 **verify-fix** 应控制在**少量轮次**内完成；若证据不足无法定论，在 **§六** 标 **⚠证据不足待人工**，**不得**空转；具体对话轮次上限以产品 **maxTurns** 为准（**不设**可执行硬超时）。
@@ -61,7 +61,7 @@ last_updated: 2026-04-14
 
 - `需求分析报告.md`
 - `数仓设计.md`
-- `src/ddl.sql`
+- `src/*_DDL.sql`（HIVE/MC/STARROCKS/HOLO）
 - `src/{表名}_etl.sql`（阶段二或阶段一留待项）
 - `src/查询.sql`（阶段二）
 - `审查报告.md`（历史 Blocker / 模式）
@@ -82,7 +82,7 @@ last_updated: 2026-04-14
 
 ### Step 4: AI 自查闭环（强制）
 
-与流程政策 §3 一致：Blocker > 0 时，须将失败项**逐条**转化为对 `数仓设计.md`、`src/ddl.sql`、`src/{表名}_etl.sql` 的可执行修改说明；修正责任：**dw-model**（结构/设计）、**dw-dev**（ETL/查询）。
+与流程政策 §3 一致：Blocker > 0 时，须将失败项**逐条**转化为对 `数仓设计.md`、`src/*_DDL.sql`、`src/{表名}_etl.sql` 的可执行修改说明；修正责任：**dw-model**（结构/设计）、**dw-dev**（ETL/查询）。
 
 **迭代**：修正后按**同一阶段**重审；可用 **verify-fix** 收敛 Blocker（须满足 §3.1 前置）。达到迭代上限按 **dw-canonical**「建模—审查循环」暴露风险。
 

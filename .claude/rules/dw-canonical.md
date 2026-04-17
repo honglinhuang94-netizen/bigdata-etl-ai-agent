@@ -53,7 +53,7 @@
 | dw-model | `0.2.0` | 数仓建模（设计与分环境 DDL；HIVE/MC/STARROCKS/HOLO） |
 | dw-dev | `0.1.1` | 数仓开发（ETL / 查询；**§5.1** 后须阶段二） |
 | dw-test | `0.1.1` | 数仓测试（**§5.2** 门禁） |
-| dw-review | `0.4.0` | 规范审查（引用式；分阶段；**full / verify-fix**；**§5** 衔接） |
+| dw-review | `0.4.1` | 规范审查（引用式；分阶段；**full / verify-fix**；**§5** 衔接；DDL改为*_DDL.sql） |
 
 > **纪律**：更新任一技能时，须**同步修改本表**与对应 `skill.md` 的 `version` / `last_updated`。
 
