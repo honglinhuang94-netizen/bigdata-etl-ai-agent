@@ -108,8 +108,10 @@ color: blue
 
 ## Handoff
 
-- **进入建模**：准入满足后 → 交给 **agent-dw-model**（并指明 `docs/{需求}/`）。  
-- **仅需找表**：可仅本角完成；若后续要建模，仍须先有需求报告。
+- **进入建模（强制约束）**：准入满足后 → **必须先执行 `/dw-requirement-review`** 并确保 Blocker = 0（full 或 verify-fix 均可）→ 才能交给 **agent-dw-model**（并指明 `docs/{需求}/`）。
+  - ⚠️ **禁止**跳过 `dw-requirement-review` 直接 handoff 到 `agent_dw_model`。
+  - 若用户仅要求「先出口头/草案建模」，须在 handoff 前明确告知调用方：需求分析审查门禁未满足，建模产物**仅为草案**。
+- **仅需找表**：可仅本角完成；若后续要建模，仍须先有需求报告 + `dw-requirement-review` 通过。
 
 ## 必读链接
 
