@@ -7,7 +7,7 @@ description: |
   审查：DDL 首次落地后触发 dw-review（阶段一，见 dw-review-rules §四）。
   前置：已落地 docs/{需求}/需求分析报告.md；准入见 dw-workflow「流程政策 §1」。
   后续：ETL/加速层/查询 → dw-dev；测试报告 → dw-test。
-version: "0.2.0"
+version: "0.2.1"
 last_updated: 2026-04-17
 ---
 
@@ -63,6 +63,8 @@ DWD/DWS/DM 须显式 **PK** 且与 Grain 一致（见需求报告）。
 ### Step 3: 数仓设计与 STTM
 
 产物路径见 **[dw-canonical.md](../../rules/dw-canonical.md)「产物目录」**。`数仓设计.md` 须含 STTM、同步方案、**Schedule**（Upstream/Frequency/Priority）、DQC 建议（见 dw-common）。
+
+**关联条件传递**：`需求分析报告.md` 第五章「关联条件」须原样写入 `数仓设计.md` 第十二章「关联条件传递」，**不得遗漏或擅自修改**任一 JOIN。
 
 ### Step 4: DDL（仅建表/变更）
 

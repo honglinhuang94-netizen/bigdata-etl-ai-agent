@@ -5,8 +5,8 @@ description: |
   产出 docs/{需求}/src/{表名}_etl.sql 与 src/查询.sql；依据数仓设计与已落地 DDL 实现加工与加速层访问 SQL。
   前置：须已有 数仓设计.md 与 src/ddl.sql；推荐 dw-review 阶段一 0 Blocker 后再定稿 ETL。
   门禁：脚本写入或变更后须同轮执行 dw-review（阶段二）— 流程政策 §5.1。
-version: "0.1.1"
-last_updated: 2026-04-12
+version: "0.1.2"
+last_updated: 2026-04-17
 ---
 
 > 多角色：默认由 **[agent-dw-dev.md](../../agents/agent-dw-dev.md)** 执行；Claude Code **`name`：`agent_dw_dev`**。
@@ -51,6 +51,7 @@ last_updated: 2026-04-12
 | **七、历史数据需求** | 拉链/快照等历史数据处理方式，ETL 中须正确实现 |
 | **八、STTM 矩阵** | 每个目标字段的来源、计算逻辑、分区策略 |
 | **九、存量资产核验结论** | 明确哪些是存量复用表，避免重复开发 |
+| **十二、关联条件传递** | **必读**：完整实现所有 JOIN，不得遗漏或擅自修改关联条件 |
 
 按 STTM 与分层红线编写 `src/{表名}_etl.sql`；存量表遵循 `ALTER` 与兼容约定（dw-common）。
 

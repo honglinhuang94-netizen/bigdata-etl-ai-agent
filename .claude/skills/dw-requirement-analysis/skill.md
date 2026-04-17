@@ -9,7 +9,7 @@ description: |
   本技能负责：Step 0–7（业务域、维度、粒度、指标、调度、业务过程、历史、来源、资产核验、Mapping）；
   新表第十章与待确认闭环细则见 dw-requirement-supplement.md。
   落地需求分析报告；进入建模（**dw-model**）须符合 dw-workflow「流程政策 §1」。
-version: "0.2.2"
+version: "0.2.3"
 last_updated: 2026-04-17
 ---
 
@@ -101,6 +101,19 @@ python ../data-asset-search/scripts/query_asset.py --table-name "ods_xxx,业务�
 ```bash
 python ../data-asset-search/scripts/query_asset.py --table-name "表名" --source [Step0 数据源]
 ```
+
+### Step 7.5: 关联条件 (JOIN) 提取（强制）
+
+**触发条件**：需求文档中出现多表关联、报表 SQL 片段、或任何涉及两张及以上表关联的描述时，**必须提取**。
+
+**提取内容**：
+- 关联的左右表（源表 → 目标表）
+- 关联类型（INNER / LEFT / RIGHT / FULL）
+- ON 条件（等值条件字段）
+- 关联势（1:1 / 1:N / N:N），影响下游汇总层粒度设计
+
+**输出**：将完整关联条件表写入需求分析报告「五、关联条件」章节。
+**禁止**：不得遗漏任一 JOIN；不得自行简化关联条件（如把 LEFT JOIN 改为 INNER JOIN）。
 
 ---
 
