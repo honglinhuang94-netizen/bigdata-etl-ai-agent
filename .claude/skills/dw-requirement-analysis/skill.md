@@ -9,8 +9,8 @@ description: |
   本技能负责：Step 0–7（业务域、维度、粒度、指标、调度、业务过程、历史、来源、资产核验、Mapping）；
   新表第十章与待确认闭环细则见 dw-requirement-supplement.md。
   落地需求分析报告；进入建模（**dw-model**）须符合 dw-workflow「流程政策 §1」。
-version: "0.2.1"
-last_updated: 2026-04-14
+version: "0.2.2"
+last_updated: 2026-04-17
 ---
 
 > 多角色：默认由 **[agent-dw-requirement.md](../../agents/agent-dw-requirement.md)** 执行（找表另见同文件内 `data-asset-search`）；Claude Code **`name`：`agent_dw_requirement`**。
@@ -23,7 +23,7 @@ last_updated: 2026-04-14
 
 ## 核心原则
 
-需求文档中文字、表格、截图、筛选项、指标规则等均须纳入分析并映射到报告。
+需求文档中文字、表格、截图、**建表语句 (CREATE TABLE / DDL)**、筛选项、指标规则等均须纳入分析并映射到报告。**建表语句是建模的核心物理依据**，必须完整提取：表名、字段名、字段类型、长度、是否可空、默认值、主键、索引、注释等全部细节。
 
 ## 分析框架（Step 0–7）
 
@@ -66,6 +66,25 @@ last_updated: 2026-04-14
 ```bash
 python ../data-asset-search/scripts/query_asset.py --table-name "ods_xxx,业务表名" --source [hive|odps]
 ```
+
+### Step 6.6: 建表语句 (DDL) 识别与提取（强制）
+
+**触发条件**：需求文档中出现 `CREATE TABLE`、`ALTER TABLE`、或任何包含 `(` `)` 的 SQL 建表语句片段时，**必须**完整提取。
+
+**提取内容**：
+- 完整 `CREATE TABLE` 语句（含字段名、类型、长度、可空、默认值、主键、索引、注释）
+- 表名、库名（若有）
+- 若文档仅提供 DDL 片段（无完整表名），须自行命名（如 `dwd_xxx`）并在报告中注明
+
+**输出要求**：
+1. 将完整 DDL 原文**一字不差**写入 `需求分析报告.md` 第十章「源系统物理依据（新表专用）」
+2. 在「数据项映射」（Step 7）中引用 DDL 字段，标注 `[用户提供 DDL]`
+3. 若 DDL 字段与需求文档其他部分描述矛盾，列**待确认项**（口径歧义），不得擅自修正
+
+**禁止**：
+- 不得仅提取表名而遗漏字段定义
+- 不得用推测/假设的字段替换 DDL 未给出的字段
+- 不得将 DDL 中的 `INT` 直接映射为 `BIGINT`，须保持原文
 
 ### Step 7: 数据项 Mapping
 

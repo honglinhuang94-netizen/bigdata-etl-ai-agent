@@ -49,7 +49,7 @@
 | 技能 | `skill.md` 中 `version` | 说明 |
 |------|-------------------------|------|
 | data-asset-search | `0.1.2` | 数据资产搜索 |
-| dw-requirement-analysis | `0.2.1` | 需求分析（T0图片深度提取+合并为.dm；原始文档保留与图片处理） |
+| dw-requirement-analysis | `0.2.2` | 需求分析（Step 6.6强制提取DDL；核心原则补充建表语句识别） |
 | dw-model | `0.2.0` | 数仓建模（设计与分环境 DDL；HIVE/MC/STARROCKS/HOLO） |
 | dw-dev | `0.1.1` | 数仓开发（ETL / 查询；**§5.1** 后须阶段二） |
 | dw-test | `0.1.1` | 数仓测试（**§5.2** 门禁） |
