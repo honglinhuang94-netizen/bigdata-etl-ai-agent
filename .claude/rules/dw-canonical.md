@@ -32,6 +32,7 @@
 |---------------------|-------------|------|
 | `/data-asset-search` | data-asset-search | 数据资产搜索（Hive/ODPS） |
 | `/dw-requirement-analysis` | dw-requirement-analysis | 需求分析 |
+| `/dw-requirement-review` | dw-requirement-review | 需求分析审查（完整性/口径/DDL/计算层级） |
 | `/dw-model` | dw-model | 数仓建模（设计与 `src/ddl.sql`） |
 | `/dw-dev` | dw-dev | 数仓开发（ETL、`查询.sql`、加速层 SQL） |
 | `/dw-test` | dw-test | 数仓测试（`测试文档.md`、回归/对账） |
@@ -50,6 +51,7 @@
 |------|-------------------------|------|
 | data-asset-search | `0.1.2` | 数据资产搜索 |
 | dw-requirement-analysis | `0.2.2` | 需求分析（Step 6.6强制提取DDL；核心原则补充建表语句识别） |
+| dw-requirement-review | `0.1.0` | 需求分析审查（完整性检查清单/口径歧义/DDL提取/计算层级） |
 | dw-model | `0.2.0` | 数仓建模（设计与分环境 DDL；HIVE/MC/STARROCKS/HOLO） |
 | dw-dev | `0.1.1` | 数仓开发（ETL / 查询；**§5.1** 后须阶段二） |
 | dw-test | `0.1.1` | 数仓测试（**§5.2** 门禁） |
@@ -67,6 +69,7 @@
 |------|------|------|
 | 需求原始内容 | `docs/{需求}/需求原始内容.md` | 从 Word/PDF 等提取的原文，供后续技能复用 |
 | 需求分析报告 | `docs/{需求}/需求分析报告.md` | 分析阶段产出（含待确认项、新表第十章等） |
+| 需求分析审查报告 | `docs/{需求}/需求分析审查.md` | 审查结论与未关闭项（技能 **dw-requirement-review**） |
 | 数仓设计 | `docs/{需求}/数仓设计.md` | STTM、同步方案、调度、DQC 建议（技能 **dw-model** 主责） |
 | 审查报告 | `docs/{需求}/审查报告.md` | Blocker / Warning |
 | 测试文档 | `docs/{需求}/测试文档.md` | 验证 SQL、用例与结果（技能 **dw-test**） |
@@ -101,6 +104,7 @@
 | 用途 | 路径 | 版本 |
 |------|------|------|
 | 需求分析报告模板 | `.claude/templates/requirement-report.md` | `0.1.7` |
+| 需求分析审查报告模板 | `.claude/templates/requirement-review-report.md` | `0.1.0` |
 | 数仓设计模板 | `.claude/templates/modeling-report.md` | `0.4.1` |
 | DDL 文件头模板 | `.claude/templates/ddl-header.md` | `0.1.x` |
 | StarRocks DDL 头模板 | `.claude/templates/starrocks-ddl-header.md` | `0.1.0` |
@@ -135,8 +139,8 @@
 | 父技能 | 子技能 / 后续 | 触发条件 |
 |--------|---------------|----------|
 | dw-requirement-analysis | data-asset-search | 需求中已给出表名，需拉表结构 |
-| dw-requirement-analysis | dw-model | 已落地需求报告且用户要建模（设计与 DDL） |
-| dw-model | **dw-review（阶段一）** | 已产出设计与 `src/ddl.sql` |
+| dw-requirement-analysis | **dw-requirement-review** | 已落地需求报告，执行独立审查 |
+| **dw-requirement-review** | dw-model | 审查通过（0 Blocker）后进入建模 |
 | dw-review | 用户 / AI 修正 → **dw-model**（DDL/设计）或 **dw-dev**（ETL） | Blocker 未清零时 |
 | dw-dev | **dw-review（阶段二，强制）** | ETL/查询 **写入或变更后须同轮执行**（见流程政策 **§5.1**） |
 | dw-review | **dw-test** | **须满足流程政策 §5.2**（阶段二 0 Blocker 或纯 DDL 时阶段一 0 Blocker；例外：带风险测试授权） |
@@ -146,15 +150,16 @@
 ```dot
 digraph skill_dependencies {
     rankdir=TB;
-    "需求分析" -> {"资产搜索", "dw-model"};
+    "需求分析" -> {"资产搜索", "dw-requirement-review"};
     "资产搜索" -> {"需求分析"};
-    "dw-model" -> {"dw-review"};
+    "dw-requirement-review" -> {"dw-model" [label="0 Blocker"]};
+    "dw-model" -> {"dw-review（阶段一）"};
     "dw-review" -> {"AI/用户修正"};
     "AI/用户修正" -> {"dw-model" [style=dashed, label="DDL/设计"]};
     "AI/用户修正" -> {"dw-dev" [style=dashed, label="ETL"]};
     "dw-model" -> {"dw-dev" [style=dashed, label="可选顺序"]};
-    "dw-dev" -> {"dw-review" [style=dashed, label="阶段二强制"]};
-    "dw-review" -> {"dw-test" [style=dashed, label="§5.2门禁"]};
+    "dw-dev" -> {"dw-review（阶段二）" [style=dashed, label="强制"]};
+    "dw-review（阶段二）" -> {"dw-test" [style=dashed, label="§5.2门禁"]};
 }
 ```
 

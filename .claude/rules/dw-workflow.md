@@ -1,13 +1,21 @@
 # 数仓工作流元数据
 
-> version: 0.2.2
-> last_updated: 2026-04-13
+> version: 0.3.0
+> last_updated: 2026-04-17
 
 ## 流程政策（唯一数据源）
 
 **以下条款为跨技能流程的单一事实来源。** `CLAUDE.md`、`USAGE.md`、各 `skill.md` 仅做摘要或引用本节，**禁止**在其它文件中另写一套与之冲突的门禁/停顿规则；若需变更流程，**只改本节**并同步版本号。
 
 **路径、命令、技能版本、产物目录、模板路径、依赖与确认节点等元数据** 见 **[dw-canonical.md](./dw-canonical.md)**（唯一表）；本文件不重复维护。
+
+### 0. 需求分析审查（强制门禁）
+
+- `需求分析报告.md` 落地后**应触发** **`dw-requirement-review`**（见 [dw-canonical.md](./dw-canonical.md) Slash命令映射）。
+- **进入 `dw-model` 前**，须满足 `需求分析审查.md` 中**最近一次**审查为 **full 或 verify-fix** 且 **Blocker = 0**。
+- **规则 ID** 以 **[dw-requirement-review-rules.md](./dw-requirement-review-rules.md)** 为唯一数据源。
+- 存在 Blocker 时，修正后按同一阶段重审（verify-fix 可收敛）；达到迭代上限暴露风险。
+- **草案准入**：存在 Blocker 时，用户当前对话明确授权「建模草案」「带风险建模」可进入 dw-model，须在 `数仓设计.md` 文首写入草案声明。
 
 ### 1. 需求分析 → 建模：准入
 
