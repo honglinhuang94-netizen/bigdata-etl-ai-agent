@@ -101,11 +101,11 @@
 | 用途 | 路径 | 版本 |
 |------|------|------|
 | 需求分析报告模板 | `.claude/templates/requirement-report.md` | `0.1.x` |
-| 数仓设计模板 | `.claude/templates/modeling-report.md` | `0.1.x` |
+| 数仓设计模板 | `.claude/templates/modeling-report.md` | `0.4.0` |
 | DDL 文件头模板 | `.claude/templates/ddl-header.md` | `0.1.x` |
 | StarRocks DDL 头模板 | `.claude/templates/starrocks-ddl-header.md` | `0.1.0` |
 | Hologres DDL 头模板（含内部表+外表） | `.claude/templates/holo-ddl-header.md` | `0.2.0` |
-| 测试文档模板 | `.claude/templates/test-report.md` | `0.1.3` |
+| 测试文档模板 | `.claude/templates/test-report.md` | `0.2.0` |
 | 审查报告模板 | `.claude/templates/modeling-review-report.md` | `0.3.0` |
 | 建模/审查检查清单 | `.claude/templates/checklist-modeling.md` | `0.2.0` |
 | 主控子代理链复用提示 | `.claude/templates/orchestrator-pipeline-prompt.md` | `0.1.1` |
