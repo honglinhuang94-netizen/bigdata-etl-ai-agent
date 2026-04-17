@@ -1,7 +1,7 @@
 # 数仓协作单一入口（Canonical Reference）
 
-> **version**: 0.2.4  
-> **last_updated**: 2026-04-14  
+> **version**: 0.2.6  
+> **last_updated**: 2026-04-17  
 
 ## 本文定位（必读）
 
@@ -50,7 +50,7 @@
 |------|-------------------------|------|
 | data-asset-search | `0.1.2` | 数据资产搜索 |
 | dw-requirement-analysis | `0.2.1` | 需求分析（T0图片深度提取+合并为.dm；原始文档保留与图片处理） |
-| dw-model | `0.1.0` | 数仓建模（设计与 DDL） |
+| dw-model | `0.2.0` | 数仓建模（设计与分环境 DDL；HIVE/MC/STARROCKS/HOLO） |
 | dw-dev | `0.1.1` | 数仓开发（ETL / 查询；**§5.1** 后须阶段二） |
 | dw-test | `0.1.1` | 数仓测试（**§5.2** 门禁） |
 | dw-review | `0.4.0` | 规范审查（引用式；分阶段；**full / verify-fix**；**§5** 衔接） |
@@ -70,7 +70,10 @@
 | 数仓设计 | `docs/{需求}/数仓设计.md` | STTM、同步方案、调度、DQC 建议（技能 **dw-model** 主责） |
 | 审查报告 | `docs/{需求}/审查报告.md` | Blocker / Warning |
 | 测试文档 | `docs/{需求}/测试文档.md` | 验证 SQL、用例与结果（技能 **dw-test**） |
-| DDL | `docs/{需求}/src/ddl.sql` | 建表/变更语句（**唯一数据源**，技能 **dw-model**） |
+| HIVE_DDL | `docs/{需求}/src/HIVE_DDL.sql` | Hive/Lakehouse 建表/变更语句（技能 **dw-model**） |
+| MC_DDL | `docs/{需求}/src/MC_DDL.sql` | MaxCompute/ODPS 建表/变更语句（技能 **dw-model**） |
+| STARROCKS_DDL | `docs/{需求}/src/STARROCKS_DDL.sql` | StarRocks 物理表建表语句（技能 **dw-model**） |
+| HOLO_DDL | `docs/{需求}/src/HOLO_DDL.sql` | Hologres 内部物理表 + Foreign Table 建表语句（技能 **dw-model**） |
 | ETL | `docs/{需求}/src/{表名}_etl.sql` | 加工作业 SQL（技能 **dw-dev**） |
 | 查询 | `docs/{需求}/src/查询.sql` | 加速层/BI 查询 SQL（技能 **dw-dev**） |
 | 修正建议（可选） | `docs/{需求}/修正建议.md` | 审查后的补充说明，非必须 |
@@ -100,6 +103,8 @@
 | 需求分析报告模板 | `.claude/templates/requirement-report.md` | `0.1.x` |
 | 数仓设计模板 | `.claude/templates/modeling-report.md` | `0.1.x` |
 | DDL 文件头模板 | `.claude/templates/ddl-header.md` | `0.1.x` |
+| StarRocks DDL 头模板 | `.claude/templates/starrocks-ddl-header.md` | `0.1.0` |
+| Hologres DDL 头模板（含内部表+外表） | `.claude/templates/holo-ddl-header.md` | `0.2.0` |
 | 测试文档模板 | `.claude/templates/test-report.md` | `0.1.3` |
 | 审查报告模板 | `.claude/templates/modeling-review-report.md` | `0.3.0` |
 | 建模/审查检查清单 | `.claude/templates/checklist-modeling.md` | `0.2.0` |
@@ -119,9 +124,9 @@
 | 技能 | 前置产物 | 说明 |
 |------|----------|------|
 | dw-model | `docs/{需求}/需求分析报告.md` | 须按流程政策 §1 判定准入 |
-| dw-dev | `数仓设计.md`、`src/ddl.sql` | 缺失则提示先执行 **dw-model** |
-| dw-test | `数仓设计.md`、`src/ddl.sql`；**审查门禁**见 [dw-workflow.md](./dw-workflow.md)**§5** | 未满足门禁则**拒绝**正式落盘 `测试文档.md`（除非流程政策「带风险测试」授权） |
-| dw-review | 视阶段而定：阶段一至少 `数仓设计.md` + `src/ddl.sql`；阶段二含 ETL/查询脚本；**verify-fix** 须本阶段曾 **full** 且当前报告含待验 **Blocker** | 缺失则提示补全或降级阶段 / 先跑 **full** |
+| dw-dev | `数仓设计.md`、任意 `*_DDL.sql` | 缺失则提示先执行 **dw-model** |
+| dw-test | `数仓设计.md`、`*_DDL.sql`；**审查门禁**见 [dw-workflow.md](./dw-workflow.md)**§5** | 未满足门禁则**拒绝**正式落盘 `测试文档.md`（除非流程政策「带风险测试」授权） |
+| dw-review | 视阶段而定：阶段一至少 `数仓设计.md` + `*_DDL.sql`；阶段二含 ETL/查询脚本；**verify-fix** 须本阶段曾 **full** 且当前报告含待验 **Blocker** | 缺失则提示补全或降级阶段 / 先跑 **full** |
 
 ---
 
