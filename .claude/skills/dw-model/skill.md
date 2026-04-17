@@ -46,6 +46,20 @@ ODS/DIM/DWD/DWS/DM/加速层（StarRocks/Hologres）；
 - Hologres → 内部物理表 + Foreign Table `_outer`（均需生成）
 DWD/DWS/DM 须显式 **PK** 且与 Grain 一致（见需求报告）。
 
+#### 维度合并原则（强制）
+
+**触发条件**：多个 DWS/DM 表满足以下**全部条件**时，**必须合并为一个表**：
+1. 粒度(Grain)相同（如都是"用户+日期"）
+2. 维度外键集合相同（相同的外键组合）
+3. 仅指标列不同
+
+**合并规则**：
+- 表名：按主题域取综合命名（如 `dws_mkt_trade_d`）
+- 指标列：将所有指标合并到同一张表
+- 禁止：为每个业务过程单独拆分维度相同的表
+
+**例外**：仅当维度集合不同时，才拆分独立表。
+
 ### Step 3: 数仓设计与 STTM
 
 产物路径见 **[dw-canonical.md](../../rules/dw-canonical.md)「产物目录」**。`数仓设计.md` 须含 STTM、同步方案、**Schedule**（Upstream/Frequency/Priority）、DQC 建议（见 dw-common）。

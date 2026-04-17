@@ -57,6 +57,46 @@ color: purple
 
 （行数按实际裁剪；**不得**违反 workflow 中「建模准入」「dev+阶段二同窗」「test 前置审查」等条款。）
 
+### Task 工具使用规范（进度追踪）
+
+收到需求后，主控**必须**用 Task 工具（`TaskCreate`/`TaskUpdate`/`TaskList`）管理进度。
+
+**收到需求时（立即创建任务链）**：
+```
+# T0~T7 子任务
+TaskCreate(subject="T0: 需求原始内容提取", status="pending")
+TaskCreate(subject="T1: 需求分析", status="pending")
+TaskCreate(subject="T2: 需求分析审查", status="pending")
+TaskCreate(subject="T3: 数仓建模", status="pending")
+TaskCreate(subject="T4: 阶段一审查", status="pending")
+TaskCreate(subject="T5: ETL 开发", status="pending")
+TaskCreate(subject="T6: 阶段二审查", status="pending")
+TaskCreate(subject="T7: 测试验证", status="pending")
+
+# 建立依赖
+TaskUpdate(taskId="T1的ID", addBlockedBy: ["T0的ID"])
+TaskUpdate(taskId="T2的ID", addBlockedBy: ["T1的ID"])
+TaskUpdate(taskId="T3的ID", addBlockedBy: ["T2的ID"])
+TaskUpdate(taskId="T4的ID", addBlockedBy: ["T3的ID"])
+TaskUpdate(taskId="T5的ID", addBlockedBy: ["T4的ID"])
+TaskUpdate(taskId="T6的ID", addBlockedBy: ["T5的ID"])
+TaskUpdate(taskId="T7的ID", addBlockedBy: ["T6的ID"])
+```
+
+**委派任务时**：
+```
+TaskUpdate(taskId="当前任务ID", status="in_progress")
+```
+
+**任务完成时**：
+```
+TaskUpdate(taskId="当前任务ID", status="completed")
+TaskUpdate(taskId="下一任务ID", status="in_progress")
+/tasks  # 查看当前进度
+```
+
+**阻塞场景**：Blocker 未清零时，当前任务保持 `pending`；用户授权草案后 `TaskUpdate(status: "in_progress")` 继续。
+
 ### 两种执行方式（二选一或混用）
 
 | 方式 | 做法 | 说明 |
