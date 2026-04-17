@@ -1,5 +1,7 @@
 # 数仓规范审查规则（引用式，规则正文以 dw-common.md 为单一数据源）
 
+> **version**: 0.4.2
+> **last_updated**: 2026-04-17
 > **协作索引**：[dw-canonical.md](./dw-canonical.md)。**规则正文唯一数据源**：[dw-common.md](./dw-common.md)。
 > 适用范围：**`dw-review`** 技能、`modeling-review-report.md` 报告填写、`checklist-modeling.md` 自检。
 > 说明：**严重项 = Blocker**；**警告项 = Warning**。本文件仅含规则 ID、条款引用、检查逻辑、阶段适用性；**禁止**在本文重复定义规则正文（应始终引用 `dw-common.md` 对应条款）。

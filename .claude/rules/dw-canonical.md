@@ -1,13 +1,13 @@
 # 数仓协作单一入口（Canonical Reference）
 
-> **version**: 0.2.7  
+> **version**: 0.2.8  
 > **last_updated**: 2026-04-17  
 
 ## 本文定位（必读）
 
 **除下节「长文规范」中的正文外，路径、命令、技能版本、产物目录、模板路径、依赖与确认节点等元数据，均以本文件为唯一数据源。**
 
-- `CLAUDE.md`、`USAGE.md`、各 `skill.md` **禁止**重复维护与本文件同构的表格；应改为引用：`.claude/rules/dw-canonical.md`。
+- `CLAUDE.md`、各 `skill.md` **禁止**重复维护与本文件同构的表格；应改为引用：`.claude/rules/dw-canonical.md`。
 - 修改流程条款 → 只改 [dw-workflow.md](./dw-workflow.md)「**流程政策**」。
 - 修改审查规则 ID 与分阶段范围 → 只改 [dw-review-rules.md](./dw-review-rules.md)。
 - 修改分层/命名/SQL 口径 → 只改 [dw-common.md](./dw-common.md)。
@@ -103,21 +103,22 @@
 
 | 用途 | 路径 | 版本 |
 |------|------|------|
-| 需求分析报告模板 | `.claude/templates/requirement-report.md` | `0.1.7` |
+| 需求分析报告模板 | `.claude/templates/requirement-report.md` | `0.1.8` |
 | 需求分析审查报告模板 | `.claude/templates/requirement-review-report.md` | `0.1.0` |
-| 数仓设计模板 | `.claude/templates/modeling-report.md` | `0.4.1` |
-| DDL 文件头模板 | `.claude/templates/ddl-header.md` | `0.1.x` |
+| 数仓设计模板 | `.claude/templates/modeling-report.md` | `0.4.2` |
+| DDL 文件头模板（Hive） | `.claude/templates/hive-ddl-header.md` | `0.1.0` |
+| DDL 文件头模板（MaxCompute） | `.claude/templates/mc-ddl-header.md` | `0.1.0` |
 | StarRocks DDL 头模板 | `.claude/templates/starrocks-ddl-header.md` | `0.1.0` |
-| Hologres DDL 头模板（含内部表+外表） | `.claude/templates/holo-ddl-header.md` | `0.2.0` |
+| Hologres DDL 头模板（含内部表+外表） | `.claude/templates/holo-ddl-header.md` | `0.1.0` |
 | 测试文档模板 | `.claude/templates/test-report.md` | `0.2.0` |
 | 审查报告模板 | `.claude/templates/modeling-review-report.md` | `0.3.0` |
 | 建模/审查检查清单 | `.claude/templates/checklist-modeling.md` | `0.2.0` |
-| 主控子代理链复用提示 | `.claude/templates/orchestrator-pipeline-prompt.md` | `0.1.1` |
-| 流程政策 | `.claude/rules/dw-workflow.md`（篇首章节） | `0.2.2` |
-| 审查规则 ID | `.claude/rules/dw-review-rules.md` | `0.4.0` |
-| 公共技术规范 | `.claude/rules/dw-common.md` | `0.1.2` |
-| **本单一入口** | `.claude/rules/dw-canonical.md` | `0.2.5` |
-| **多角色 Agent（`agent-dw-*`）** | `.claude/agents-README.md`；子代理文件 `.claude/agents/agent-dw-*.md` | — |
+| 主控子代理链复用提示 | `.claude/templates/orchestrator-pipeline-prompt.md` | `0.1.2` |
+| 流程政策 | `.claude/rules/dw-workflow.md`（篇首章节） | `0.4.0` |
+| 审查规则 ID | `.claude/rules/dw-review-rules.md` | `0.4.2` |
+| 公共技术规范 | `.claude/rules/dw-common.md` | `0.1.5` |
+| **本单一入口** | `.claude/rules/dw-canonical.md` | `0.2.8` |
+| **多角色 Agent（`agent-dw-*`）** | 子代理文件 `.claude/agents/agent-dw-*.md` | — |
 
 > **模板版本说明**：模板 version 为模板自身修订号，**非**技能版本。模板内容变更须同步更新本表；技能版本以本表「技能版本（唯一表）」为准。
 
@@ -248,7 +249,7 @@ digraph skill_dependencies {
 | 0.1.6 | 2026-04-12 | `dw-modeling-review` → **`dw-review`**；规则文件 **`dw-review-rules.md`**；分阶段审查写入依赖与循环表 |
 | 0.1.5 | 2026-04-12 | `dw-modeling` 拆分为 `dw-model` / `dw-dev` / `dw-test`；更新依赖与产物归属 |
 | 0.1.4 | 2026-04-12 | 新增 `dw-requirement-supplement.md`；技能瘦身；建模—审查循环表细化 |
-| 0.1.3 | 2026-04-12 | 根目录 `WORKFLOW.md` 已废弃，流程导读并入 `USAGE.md` |
+| 0.1.3 | 2026-04-12 | 根目录 `WORKFLOW.md` 已废弃，流程导读并入 `CLAUDE.md` |
 | 0.1.2 | 2026-04-12 | 明确 `.claude/commands` 与技能版本表同步；修正命令文件滞后版本 |
 | 0.1.1 | 2026-04-12 | `CLAUDE` / `USAGE` / 技能 / 模板 / 规则文件统一引用本入口 |
 | 0.1.0 | 2026-04-12 | 初版：合并原 `dw-workflow` 等处的元数据表 |

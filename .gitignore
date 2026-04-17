@@ -1,8 +1,11 @@
 # 数据资产搜索：本地数据库凭证
 .claude/skills/data-asset-search/.env
-data/PI_大数据部_开发规范_V1.0.1.docx
-docs
 
+# 本地转换的原始文档（不提交）
+data/
+docs/
+
+# Python bytecode
 **/__pycache__/
 *.py[cod]
 *.pyo

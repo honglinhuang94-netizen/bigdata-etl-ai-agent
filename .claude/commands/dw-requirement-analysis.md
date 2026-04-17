@@ -1,8 +1,8 @@
 ---
 name: dw-requirement-analysis
 description: 数据仓库需求分析（技能版本以 .claude/rules/dw-canonical.md 为准）
-version: 0.1.7
-last_updated: 2026-04-12
+version: 0.2.3
+last_updated: 2026-04-17
 ---
 对应 Agent：`.claude/agents/agent-dw-requirement.md`。
 

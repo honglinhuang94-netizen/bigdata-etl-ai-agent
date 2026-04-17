@@ -10,7 +10,7 @@ version: "0.1.0"
 last_updated: 2026-04-17
 ---
 
-> 多角色：默认由 **agent-dw-requirement.md** 执行；Claude Code **`name`：`agent_dw_requirement_review`**。
+> 多角色：默认由 **agent-dw-requirement.md** 执行；Claude Code **`name`：`agent_dw_requirement`**。
 
 # 需求分析审查
 

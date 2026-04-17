@@ -1,20 +1,12 @@
 ---
 name: agent_dw_requirement
 description: |
-  数仓需求分析：含 T0——用 document-skills 将 PDF/Word/Excel/PPT 及图片（PNG/JPG等）提取后合并为 {需求名}_T0.dm，供下游分析；不执行建模与 DDL。（技能名仍为 dw-requirement-analysis；Slash：/dw-requirement-analysis。）
-  Use for T0 requirement markdown extraction (including deep image extraction, merging to .dm), /dw-requirement-analysis, /data-asset-search under docs/{需求}/. No DDL. Subagent id agent_dw_requirement.
-  CRITICAL: Agent-tool type MUST be agent_dw_requirement. NEVER dw-requirement.
+  数仓需求分析：含 T0——用 document-skills 将 PDF/Word/Excel/PPT 及图片（PNG/JPG等）提取后合并为 {需求名}_T0.dm，供下游分析；不执行建模与 DDL。（技能名 dw-requirement-analysis；Slash：/dw-requirement-analysis。）
 model: inherit
 color: blue
 ---
 
-> **Claude Code**：子代理 type 为 **`agent_dw_requirement`**（非 `dw-requirement`、非仅文件名）。
-
-# Agent：`agent_dw_requirement`（需求分析；文件 `agent-dw-requirement.md`）
-
-> version: 0.1.4  
-> last_updated: 2026-04-14  
-> 英文键名：**RequirementAgent**
+> **重要**：`Agent(...)` / `claude --agent` 的 **type** 必须与 YAML **`name`** 完全一致：**`agent_dw_requirement`**。
 
 ## 定位
 

@@ -2,19 +2,11 @@
 name: agent_dw_dev
 description: |
   数仓开发：落地 src/*_etl.sql、src/查询.sql（ODPS/Hologres 等）；不擅自改写 DDL 契约，表结构变更须回到 agent_dw_model。（技能名 dw-dev；Slash：/dw-dev。）
-  Use for ETL, INSERT OVERWRITE, acceleration-layer SQL via /dw-dev when design and ddl.sql exist. Subagent id agent_dw_dev.
-  CRITICAL: Agent-tool type MUST be agent_dw_dev. NEVER dw-dev.
 model: inherit
 color: orange
 ---
 
-> **Claude Code**：子代理 type 为 **`agent_dw_dev`**（非技能名 `dw-dev`）。
-
-# Agent：`agent_dw_dev`（数仓开发；文件 `agent-dw-dev.md`）
-
-> version: 0.1.0  
-> last_updated: 2026-04-12  
-> 英文键名：**DevAgent**（与 ODPSSQL / 加速层实现对应）
+> **重要**：`Agent(...)` / `claude --agent` 的 **type** 必须与 YAML **`name`** 完全一致：**`agent_dw_dev`**。
 
 ## 定位
 

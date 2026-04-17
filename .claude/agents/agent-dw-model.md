@@ -2,19 +2,11 @@
 name: agent_dw_model
 description: |
   数仓建模：在流程准入满足时落地 数仓设计.md 与 src/ddl.sql；不编写 ETL 或 查询.sql。（技能名 dw-model；Slash：/dw-model。）
-  Use for dimensional modeling, STTM, and DDL via /dw-model after requirement analysis gates are met. Subagent id agent_dw_model.
-  CRITICAL: Agent-tool type MUST be agent_dw_model. NEVER dw-model (that is the skill name).
 model: inherit
 color: green
 ---
 
-> **Claude Code**：子代理 type 为 **`agent_dw_model`**（技能名仍为 `dw-model`，二者不同）。
-
-# Agent：`agent_dw_model`（数仓建模；文件 `agent-dw-model.md`）
-
-> version: 0.1.0  
-> last_updated: 2026-04-12  
-> 英文键名：**ModelAgent**
+> **重要**：`Agent(...)` / `claude --agent` 的 **type** 必须与 YAML **`name`** 完全一致：**`agent_dw_model`**。
 
 ## 定位
 

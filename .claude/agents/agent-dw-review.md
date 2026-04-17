@@ -1,20 +1,12 @@
 ---
 name: agent_dw_review
 description: |
-  数仓规范审查：阶段一（DDL/设计）与阶段二（ETL/查询后）；更新 审查报告.md；不做跑数型测试（属 agent_dw_test）。（技能名 dw-review；Slash：/dw-review。）
-  Use for /dw-review checklist phases one and two after DDL or ETL changes. Subagent id agent_dw_review.
-  CRITICAL: Agent-tool type MUST be agent_dw_review. NEVER dw-review.
+  数仓规范审查：阶段一（DDL/设计）与阶段二（ETL/查询后）；更新审查报告.md；不做跑数型测试（属 agent_dw_test）。（技能名 dw-review；Slash：/dw-review。）
 model: inherit
 color: yellow
 ---
 
-> **Claude Code**：子代理 type 为 **`agent_dw_review`**。
-
-# Agent：`agent_dw_review`（规范审查；文件 `agent-dw-review.md`）
-
-> version: 0.2.2
-> last_updated: 2026-04-13
-> 英文键名：**ReviewAgent**
+> **重要**：`Agent(...)` / `claude --agent` 的 **type** 必须与 YAML **`name`** 完全一致：**`agent_dw_review`**。
 
 ## 定位
 
@@ -94,8 +86,7 @@ previous_blockers:
 | **N-01** | 表名符合分层命名格式 |
 | **N-02** | 业务域/主题域缩写字典内 |
 | **D-02** | 维度表须在 DIM 层 |
-| **F-01** | 包含 etl_update_time（etl_create_time 按需） |
-| **F-02** | 包含 is_deleted |
+| **F-01** | 包含 etl_update_time |
 | **F-03** | 字段命名符合后缀规范 |
 | **F-04** | 金额类字段须 decimal |
 | **M-01** | 事实表有主键/联合主键 |

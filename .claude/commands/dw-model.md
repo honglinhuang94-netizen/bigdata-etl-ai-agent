@@ -1,8 +1,8 @@
 ---
 name: dw-model
 description: 数仓建模—设计与 DDL（技能版本以 .claude/rules/dw-canonical.md 为准）
-version: 0.1.0
-last_updated: 2026-04-12
+version: 0.2.1
+last_updated: 2026-04-17
 ---
 对应 Agent：`.claude/agents/agent-dw-model.md`。
 

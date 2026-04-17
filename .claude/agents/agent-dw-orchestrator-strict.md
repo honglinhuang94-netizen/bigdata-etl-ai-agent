@@ -2,16 +2,12 @@
 name: agent_dw_orchestrator_strict
 description: |
   数仓主控（严格委派）：与 agent_dw_orchestrator 相同职责，但本线程禁止写文件；T0/T1 需求、建模、开发、审查、测试必须经 Agent 工具交给 agent_dw_requirement / agent_dw_model / agent_dw_dev / agent_dw_review / agent_dw_test。
-  Strict orchestrator: task breakdown and routing only—must delegate all file writes to project agent_dw_* subagents. Use when the default main agent was doing requirement work inline.
-  CRITICAL: Agent-tool type MUST be exactly agent_dw_orchestrator_strict. NEVER dw-orchestrator-strict.
 model: inherit
 color: purple
 tools: Agent(agent_dw_requirement), Agent(agent_dw_model), Agent(agent_dw_dev), Agent(agent_dw_review), Agent(agent_dw_test), Read, Grep, Glob
 ---
 
-> **Claude Code**：`--agent` / `Agent(...)` 须用 **`agent_dw_orchestrator_strict`**（与 YAML `name` 一致），**不要**写成 `dw-orchestrator-strict`。
-
-# Agent：`agent_dw_orchestrator_strict`（主控 · 严格委派；文件 `agent-dw-orchestrator-strict.md`）
+> **重要**：`Agent(...)` / `claude --agent` 的 **type** 必须与 YAML **`name`** 完全一致：**`agent_dw_orchestrator_strict`**。
 
 > version: 0.1.0  
 > last_updated: 2026-04-12  
