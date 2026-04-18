@@ -107,6 +107,7 @@ color: blue
 
 ## 必读链接
 
-- [dw-workflow.md](../rules/dw-workflow.md) §1  
-- [dw-requirement-supplement.md](../rules/dw-requirement-supplement.md)  
+- [dw-workflow.md](../rules/dw-workflow.md) §1
+- [dw-requirement-supplement.md](../rules/dw-requirement-supplement.md)
+- [dw-requirement-confirmation.md](../rules/dw-requirement-confirmation.md)
 - [dw-canonical.md](../rules/dw-canonical.md)  
