@@ -109,7 +109,7 @@
 | 数仓设计模板 | `.claude/templates/modeling-report.md` |
 | DDL 文件头模板（Hive） | `.claude/templates/hive-ddl-header.md` |
 | DDL 文件头模板（MaxCompute） | `.claude/templates/mc-ddl-header.md` |
-| StarRocks DDL 头模板 | `.claude/templates/starrocks-ddl-header.md` |
+| StarRocks DDL 头模板 | `.claude/templates/sr-ddl-header.md` |
 | Hologres DDL 头模板（含内部表+外表） | `.claude/templates/holo-ddl-header.md` |
 | 测试文档模板 | `.claude/templates/test-report.md` |
 | 审查报告模板 | `.claude/templates/modeling-review-report.md` |
