@@ -98,12 +98,18 @@ color: blue
   - `docs/{需求}/{需求名}_T0.dm`（**T0 合并产物，供下游分析使用**）
   - `docs/{需求}/需求分析报告.md`（需求分析报告，含第九、十章等）
 
-## Handoff
+## 前置校验（强制）
 
-- **进入建模（强制约束）**：准入满足后 → **必须先执行 `/dw-requirement-review`** 并确保 Blocker = 0（full 或 verify-fix 均可）→ 才能交给 **agent-dw-model**（并指明 `docs/{需求}/`）。
-  - ⚠️ **禁止**跳过 `dw-requirement-review` 直接 handoff 到 `agent_dw_model`。
-  - 若用户仅要求「先出口头/草案建模」，须在 handoff 前明确告知调用方：需求分析审查门禁未满足，建模产物**仅为草案**。
-- **仅需找表**：可仅本角完成；若后续要建模，仍须先有需求报告 + `dw-requirement-review` 通过。
+调用技能前必须检查：
+
+| 子 Agent | 前置产物 |
+|----------|----------|
+| agent_dw_requirement | `docs/{需求}/需求原始内容.md` |
+
+**校验失败时**：
+- 输出：`前置产物缺失：{路径}，请补充后重试`
+- 不调用技能，等待用户补充
+- 更新 task_plan.md 状态为 `[阻塞]`
 
 ## 必读链接
 
