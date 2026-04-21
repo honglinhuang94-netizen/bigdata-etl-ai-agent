@@ -17,13 +17,14 @@ last_updated: 2026-04-17
 - `docs/{需求}/需求分析报告.md`
 
 ## 输出
-- `docs/{需求}/src/{表名}_etl.sql`
+- `docs/{需求}/src/{表名}_etl.sql`（**必须包含将数据写入目标表的数据操作语句，如 INSERT_OVERWRITE / INSERT_INTO / MERGE INTO 等**）
 - `docs/{需求}/src/查询.sql`（加速层查询）
 
 ## 约束
 - **禁止**：擅自改写 `src/ddl.sql` 所表达的结构与口径；若须改表结构，应回到 **dw-model** 并同步 `数仓设计.md`
 - **禁止**：写入 DDL（CREATE TABLE / ALTER TABLE），DDL 归 dw-model
 - **禁止**：在 ETL 中实现计算层级为"前端计算"的派生指标
+- **禁止**：生成只有 SELECT 查询而没有数据写入语句的 ETL（SELECT-only 仅用于逻辑验证，不算完整产出）
 
 ---
 
