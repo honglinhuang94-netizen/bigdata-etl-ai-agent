@@ -3,8 +3,6 @@ name: dw-dev
 description: |
   数仓开发技能（ETL 与加速层查询）。触发词示例：写 ETL、加工 SQL、INSERT OVERWRITE、调度脚本、加速层、Hologres/StarRocks、查询.sql、同步抽数。
   产出 docs/{需求}/src/{表名}_etl.sql 与 src/查询.sql；依据数仓设计与已落地 DDL 实现加工与加速层访问 SQL。
-  前置：须已有 数仓设计.md 与 src/ddl.sql；推荐 dw-review 阶段一 0 Blocker 后再定稿 ETL。
-  门禁：脚本写入或变更后须同轮执行 dw-review（阶段二）— 流程政策 §5.1。
 version: "0.1.2"
 last_updated: 2026-04-17
 ---
@@ -13,29 +11,33 @@ last_updated: 2026-04-17
 
 # 数仓开发（ETL / 加速层查询）
 
-> [dw-common.md](../../rules/dw-common.md) · [dw-canonical.md](../../rules/dw-canonical.md) · [dw-workflow.md](../../rules/dw-workflow.md)「流程政策」
+## 输入（主控/子 Agent 提供）
+- `docs/{需求}/数仓设计.md`
+- `docs/{需求}/src/ddl.sql`（HIVE/MC/STARROCKS/HOLO）
+- `docs/{需求}/需求分析报告.md`
 
-## 职责边界
+## 输出
+- `docs/{需求}/src/{表名}_etl.sql`
+- `docs/{需求}/src/查询.sql`（加速层查询）
 
-| 归属 | 产物 |
-|------|------|
-| **dw-model** | `数仓设计.md`、`src/ddl.sql` |
-| **本技能** | `src/{表名}_etl.sql`、`src/查询.sql`（及在设计文档中补充同步实现说明时与 STTM 对齐） |
-| **dw-test** | `测试文档.md` |
+## 约束
+- **禁止**：擅自改写 `src/ddl.sql` 所表达的结构与口径；若须改表结构，应回到 **dw-model** 并同步 `数仓设计.md`
+- **禁止**：写入 DDL（CREATE TABLE / ALTER TABLE），DDL 归 dw-model
+- **禁止**：在 ETL 中实现计算层级为"前端计算"的派生指标
+
+---
 
 **禁止**在本技能中擅自改写 `src/ddl.sql` 所表达的结构与口径；若须改表结构，应回到 **dw-model** 并同步 `数仓设计.md`。
 
 ## 核心准则：产物先行
 
-1. 在前提满足时直接写入/更新 ETL 与 `查询.sql`，不以「是否开始写脚本」为空等。  
-2. 与 `数仓设计.md` 中 STTM、加工规则、调度/DQC 建议一致；头部注释须含 `Upstream` / `Schedule` / `Priority`（见 dw-common）。  
-3. 分区：`part_ymd = '${bizdate}'`（或项目约定变量）；禁止硬编码物理库名。  
-4. **强制**：新增或变更任意 `*_etl.sql` / `查询.sql` 后，**须在本轮对话内**触发 **`dw-review`（阶段二）** 并更新 `审查报告.md`（流程政策 **§5.1**）。
+1. 在前提满足时直接写入/更新 ETL 与 `查询.sql`，不以「是否开始写脚本」为空等。
+2. 与 `数仓设计.md` 中 STTM、加工规则、调度/DQC 建议一致；头部注释须含 `Upstream` / `Schedule` / `Priority`（见 dw-common）。
+3. 分区：`part_ymd = '${bizdate}'`（或项目约定变量）；禁止硬编码物理库名。
 
 ## 前置校验
 
-- **必须**：`docs/{需求}/需求分析报告.md`、`数仓设计.md`、`src/ddl.sql` 已存在。  
-- **推荐**：**`dw-review` 阶段一** 在 `审查报告.md` 中无 Blocker 后再将 ETL/查询视为可联调终稿；脚本定稿后执行 **阶段二**。草案准入下可先出 ETL 草案并标注风险。
+- **必须**：`docs/{需求}/需求分析报告.md`、`数仓设计.md`、`src/ddl.sql` 已存在。
 
 ## Step 1: ETL 脚本
 
@@ -63,7 +65,7 @@ last_updated: 2026-04-17
 
 ## 落地后提示
 
-列出已写脚本路径；**须立即触发 `dw-review`（阶段二）**（§5.1）；阶段二 **0 Blocker** 后（§5.2）方可进入 **dw-test**。
+列出已写脚本路径。
 
 ## SQL 纪律（摘要）
 
