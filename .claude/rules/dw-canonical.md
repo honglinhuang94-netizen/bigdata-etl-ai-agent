@@ -137,37 +137,6 @@
 
 ---
 
-## 技能调用依赖（唯一表）
-
-| 父技能 | 子技能 / 后续 | 触发条件 |
-|--------|---------------|----------|
-| dw-requirement-analysis | data-asset-search | 需求中已给出表名，需拉表结构 |
-| dw-requirement-analysis | **dw-requirement-review** | 已落地需求报告，执行独立审查 |
-| **dw-requirement-review** | dw-model | 审查通过（0 Blocker）后进入建模 |
-| dw-review | 用户 / AI 修正 → **dw-model**（DDL/设计）或 **dw-dev**（ETL） | Blocker 未清零时 |
-| dw-dev | **dw-review（阶段二，强制）** | ETL/查询 **写入或变更后须同轮执行**（见流程政策 **§5.1 dw-dev 与阶段二**） |
-| dw-review | **dw-test** | **须满足流程政策 §5.2 进入 dw-test 的前置审查**（阶段二 0 Blocker 或纯 DDL 时阶段一 0 Blocker；例外：带风险测试授权） |
-
-### 依赖图（示意）
-
-```dot
-digraph skill_dependencies {
-    rankdir=TB;
-    "需求分析" -> {"资产搜索", "dw-requirement-review"};
-    "资产搜索" -> {"需求分析"};
-    "dw-requirement-review" -> {"dw-model" [label="0 Blocker"]};
-    "dw-model" -> {"dw-review（阶段一）"};
-    "dw-review" -> {"AI/用户修正"};
-    "AI/用户修正" -> {"dw-model" [style=dashed, label="DDL/设计"]};
-    "AI/用户修正" -> {"dw-dev" [style=dashed, label="ETL"]};
-    "dw-model" -> {"dw-dev" [style=dashed, label="可选顺序"]};
-    "dw-dev" -> {"dw-review（阶段二）" [style=dashed, label="强制"]};
-    "dw-review（阶段二）" -> {"dw-test" [style=dashed, label="§5.2"]};
-}
-```
-
----
-
 ## 确认节点类型（唯一表）
 
 | 确认类型 | 通过标准 | 适用阶段 |
