@@ -20,6 +20,19 @@ color: green
 
 （必要时只读引用需求阶段产物，**不**把 `/dw-requirement-analysis` 当本角主路径。）
 
+## 前置校验（强制）
+
+调用技能前必须检查：
+
+| 子 Agent | 前置产物 |
+|----------|----------|
+| agent_dw_model | `docs/{需求}/需求分析报告.md` |
+
+**校验失败时**：
+- 输出：`前置产物缺失：{路径}，请补充后重试`
+- 不调用技能，等待用户补充
+- 更新 task_plan.md 状态为 `[阻塞]`
+
 ## 禁止 / 边界
 
 - **不**调用 `/dw-dev` 写 ETL（属 **agent-dw-dev**）。  
@@ -33,7 +46,6 @@ color: green
 
 ## Handoff
 
-- DDL 落地并 **阶段一** 审查闭环后 → **agent-dw-dev**（写 ETL/查询）。  
 - 若审查 Blocker 涉设计/DDL → 仍由本角或与本角协同修正后再交 **agent-dw-review**。
 
 ## 必读链接
