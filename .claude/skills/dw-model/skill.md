@@ -86,11 +86,19 @@ DWD/DWS/DM 须显式 **PK** 且与 Grain 一致（见需求报告）。
 
 ### Step 4: DDL（仅建表/变更）
 
+- **按业务域确定数据源与加速层**（见 dw-common.md）：
+
+| 业务领域 | 数据源 | 加速层 |
+|----------|--------|--------|
+| 营销（mkt） | ODPS（MaxCompute） | Hologres |
+| 售后（cc） | ODPS（MaxCompute） | Hologres |
+| 其它（财务、供应链等） | Hive | StarRocks |
+
 - **分环境维护 DDL 文件**：
-  - `src/HIVE_DDL.sql` → ODS/DWD/DWS/DM（Hive/Lakehouse）
-  - `src/MC_DDL.sql` → ODS/DWD/DWS/DM（MaxCompute/ODPS）
-  - `src/STARROCKS_DDL.sql` → StarRocks 物理表（加速层）
-  - `src/HOLO_DDL.sql` → Hologres 内部物理表 + Foreign Table `_outer`（加速层）
+  - `src/HIVE_DDL.sql` → ODS/DWD/DWS/DM（Hive/Lakehouse）；**所有业务域均需生成**
+  - `src/MC_DDL.sql` → ODS/DWD/DWS/DM（MaxCompute/ODPS）；**仅营销/售后生成**
+  - `src/STARROCKS_DDL.sql` → StarRocks 物理表（加速层）；**仅非营销/售后业务域生成**
+  - `src/HOLO_DDL.sql` → Hologres 内部物理表 + Foreign Table `_outer`（加速层）；**仅营销/售后生成**
 - `CREATE` / `ALTER ... ADD COLUMNS`、分区与注释；库名 `${db_*}`，与 STTM/Grain 一致。
 
 ## 需求变更
