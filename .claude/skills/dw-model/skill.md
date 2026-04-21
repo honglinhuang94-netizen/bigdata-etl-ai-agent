@@ -17,7 +17,7 @@ last_updated: 2026-04-17
 
 > [dw-common.md](../../rules/dw-common.md) · [dw-canonical.md](../../rules/dw-canonical.md)（产物路径、**建模—审查循环**）  
 > [dw-workflow.md](../../rules/dw-workflow.md)「流程政策」 · [dw-review-rules.md](../../rules/dw-review-rules.md)  
-> 设计模板：[modeling-report.md](../../templates/modeling-report.md) · DDL 头（按环境选用）：Hive=[hive-ddl-header.md](../../templates/hive-ddl-header.md) · MC=[mc-ddl-header.md](../../templates/mc-ddl-header.md) · StarRocks=[starrocks-ddl-header.md](../../templates/starrocks-ddl-header.md) · Hologres=[holo-ddl-header.md](../../templates/holo-ddl-header.md)
+> 设计模板：[modeling-report.md](../../templates/modeling-report.md) · DDL 头（按环境选用）：Hive=[hive-ddl-header.md](../../templates/hive-ddl-header.md) · MC=[mc-ddl-header.md](../../templates/mc-ddl-header.md) · StarRocks=[sr-ddl-header.md](../../templates/sr-ddl-header.md) · Hologres=[holo-ddl-header.md](../../templates/holo-ddl-header.md)
 
 ## 核心准则：产物先行（禁止确认后再首次写入）
 
