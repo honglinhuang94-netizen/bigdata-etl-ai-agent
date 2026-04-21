@@ -8,7 +8,6 @@ description: |
 
   本技能负责：Step 0–7（业务域、维度、粒度、指标、调度、业务过程、历史、来源、资产核验、Mapping）；
   新表第十章与待确认闭环细则见 dw-requirement-supplement.md。
-  落地需求分析报告；进入建模（**dw-model**）须符合 dw-workflow「流程政策 §1」。
 version: "0.2.3"
 last_updated: 2026-04-17
 ---
@@ -17,13 +16,28 @@ last_updated: 2026-04-17
 
 # 数仓需求分析技能
 
-> [dw-common.md](../../rules/dw-common.md) · [dw-canonical.md](../../rules/dw-canonical.md) · [dw-workflow.md](../../rules/dw-workflow.md)「流程政策」  
-> **细则（新表第十章、待确认清单/格式/停顿）**：[dw-requirement-supplement.md](../../rules/dw-requirement-supplement.md)  
-> 报告模板：[requirement-report.md](../../templates/requirement-report.md)
+## 输入（主控/子 Agent 提供）
+- 原始需求文档（PDF/Word/Excel/PPT 或 markdown）
+- 用户提供的建表语句（CREATE TABLE / DDL）
 
-## 核心原则
+## 输出
+- `docs/{需求}/需求分析报告.md`（含九大章节：业务背景、维度与展现属性、Grain、指标口径、调度周期、业务过程、历史数据、数据来源、数据项 Mapping）
+- `docs/{需求}/需求原始内容.md`（从原始文档提取，供后续技能复用）
+- 第九章待确认项（状态：[未确认] / [已确认]）
+- 第十章源系统物理依据（新表场景）
 
-需求文档中文字、表格、截图、**建表语句 (CREATE TABLE / DDL)**、筛选项、指标规则等均须纳入分析并映射到报告。**建表语句是建模的核心物理依据**，必须完整提取：表名、字段名、字段类型、长度、是否可空、默认值、主键、索引、注释等全部细节。
+## 约束
+- **禁止**：臆造字段类型与主键；须向用户索要业务库 DDL 或签字冻结的数据字典
+- **禁止**：未确认口径歧义时默认已解决
+- **禁止**：直接读取 PDF/Word/Excel/PPT 等二进制文件，须用 document-skills 提取
+
+## 建议性提示（主控可参考）
+- 建表语句（CREATE TABLE）是建模的核心物理依据，Step 6.6 必须完整提取字段名、类型、长度、可空、默认值、主键、注释
+- 指标须区分原子指标与派生指标；派生指标标注"前端计算"时不进 ETL
+- 存量资产核验（Step 6.5）用 `data-asset-search` 批量验表
+- 报告落地后引导确认；全 [已确认] = 完整准入
+
+---
 
 ## 分析框架（Step 0–7）
 
@@ -119,7 +133,7 @@ python ../data-asset-search/scripts/query_asset.py --table-name "表名" --sourc
 
 ## 新表物理依据与待确认闭环
 
-执行 **第十章、第九章待确认项、检查清单、表格格式、停顿与报告条件**：一律按 **[dw-requirement-supplement.md](../../rules/dw-requirement-supplement.md)**。建模准入仍仅以 **流程政策 §1** 为准。
+执行 **第十章、第九章待确认项、检查清单、表格格式、停顿与报告条件**：一律按 **[dw-requirement-supplement.md](../../rules/dw-requirement-supplement.md)**。
 
 ---
 
