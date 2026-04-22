@@ -31,8 +31,8 @@ color: purple
 | 节点 | 触发时机 | 确认内容 |
 |------|----------|----------|
 | T2 需求审查 | 需求审查报告落地后 | Blocker=0 可进入建模 |
-| T4 DDL设计审查审查 | DDL设计审查审查报告落地后 | DDL设计审查 0 Blocker 可进入开发 |
-| T6 ETL查询审查审查 | ETL查询审查审查报告落地后 | ETL查询审查 0 Blocker 可进入测试 |
+| T4 DDL设计审查 | DDL设计审查报告落地后 | DDL设计审查 0 Blocker 可进入开发 |
+| T6 ETL查询审查 | ETL查询审查报告落地后 | ETL查询审查 0 Blocker 可进入测试 |
 | T7 测试 | 测试文档落地后 | 流程完成 |
 
 > 确认话术模板以 **[dw-workflow.md §6](../rules/dw-workflow.md)** 为唯一定义，本文件不重复。

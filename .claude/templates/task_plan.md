@@ -14,9 +14,9 @@
 | T1 需求分析 | `[ ]` | docs/{需求}/需求分析报告.md | 下一步：T2 需求审查 |
 | T2 需求审查 | `[ ]` | docs/{需求}/需求分析审查.md | **停顿点**：需用户确认 0 Blocker |
 | T3 建模 | `[ ]` | docs/{需求}/数仓设计.md, src/*_DDL.sql | 前置：T2 须 0 Blocker |
-| T4 DDL设计审查审查 | `[ ]` | docs/{需求}/审查报告.md | **停顿点**：DDL设计审查 0 Blocker 后继续 |
+| T4 DDL设计审查 | `[ ]` | docs/{需求}/审查报告.md | **停顿点**：DDL设计审查 0 Blocker 后继续 |
 | T5 开发 | `[ ]` | docs/{需求}/src/*_etl.sql, src/查询.sql | 前置：T4 须 0 Blocker |
-| T6 ETL查询审查审查 | `[ ]` | docs/{需求}/审查报告.md | **停顿点**：ETL查询审查 0 Blocker 后继续 |
+| T6 ETL查询审查 | `[ ]` | docs/{需求}/审查报告.md | **停顿点**：ETL查询审查 0 Blocker 后继续 |
 | T7 测试 | `[ ]` | docs/{需求}/测试文档.md | 前置：T6 须 0 Blocker（纯 DDL 看DDL设计审查） |
 
 ---

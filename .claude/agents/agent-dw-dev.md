@@ -34,7 +34,7 @@ color: orange
 
 ## 输入与输出
 
-- **输入**：`数仓设计.md`、`src/*_DDL.sql`；**推荐**DDL设计审查审查已通过。
+- **输入**：`数仓设计.md`、`src/*_DDL.sql`；**推荐**DDL设计审查已通过。
 - **输出**：`docs/{需求}/src/*_etl.sql`、`docs/{需求}/src/查询.sql`（按设计）。
 
 ## Handoff
