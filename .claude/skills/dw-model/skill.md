@@ -18,11 +18,18 @@ last_updated: 2026-04-17
 - 用户提供的业务库 DDL 或数据字典（新表场景）
 
 ## 输出
-- `docs/{需求}/数仓设计.md`（含 STTM、同步方案、调度、DQC 建议）
-- `docs/{需求}/src/HIVE_DDL.sql`
-- `docs/{需求}/src/MC_DDL.sql`
-- `docs/{需求}/src/STARROCKS_DDL.sql`
-- `docs/{需求}/src/HOLO_DDL.sql`
+
+技能执行时**自动落地**以下产物：
+
+| 产物 | 路径 |
+|------|------|
+| 数仓设计 | `docs/{需求}/数仓设计.md` |
+| HIVE_DDL | `docs/{需求}/src/HIVE_DDL.sql` |
+| MC_DDL | `docs/{需求}/src/MC_DDL.sql` |
+| STARROCKS_DDL | `docs/{需求}/src/STARROCKS_DDL.sql` |
+| HOLO_DDL | `docs/{需求}/src/HOLO_DDL.sql` |
+
+**自动落地规则**：准入满足后立即写入上述文件，不询问"是否输出"。
 
 ## 约束
 - **禁止**：写入 `src/{表名}_etl.sql` 或 `src/查询.sql`（归 dw-dev）

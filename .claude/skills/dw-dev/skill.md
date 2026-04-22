@@ -17,8 +17,15 @@ last_updated: 2026-04-17
 - `docs/{需求}/需求分析报告.md`
 
 ## 输出
-- `docs/{需求}/src/{表名}_etl.sql`（**必须包含将数据写入目标表的数据操作语句，如 INSERT_OVERWRITE / INSERT_INTO / MERGE INTO 等**）
-- `docs/{需求}/src/查询.sql`（加速层查询）
+
+技能执行时**自动落地**以下产物：
+
+| 产物 | 路径 | 说明 |
+|------|------|------|
+| ETL | `docs/{需求}/src/{表名}_etl.sql` | 必须包含 INSERT_OVERWRITE/INSERT_INTO/MERGE INTO 等写入语句 |
+| 查询 | `docs/{需求}/src/查询.sql` | 加速层查询 |
+
+**自动落地规则**：前提满足后立即写入上述文件，不询问"是否输出"。
 
 ## 约束
 - **禁止**：擅自改写 `src/ddl.sql` 所表达的结构与口径；若须改表结构，应回到 **dw-model** 并同步 `数仓设计.md`
