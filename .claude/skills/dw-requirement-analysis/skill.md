@@ -209,41 +209,21 @@ unpacked/                    # 解压临时目录（处理完后可删除）
 
 > **图片与文字合并规则**：所有图片的 `understand_image` 识别结果直接 append 到 `需求原始内容.md`，不再单独生成 `_images.md` 文件。
 
-### 4. 各文件类型图片提取方式
+### 4. 图片提取
 
-#### 4.1 Word (.docx) / Excel (.xlsx) / PPT (.pptx) 等 ZIP 打包格式
+使用技能目录下的脚本统一提取文档内嵌图片：
 
-这类文件本质是 ZIP 压缩包，内部媒体文件在 `word/media/` 或 `ppt/media/` 目录。
-
-**提取步骤**：
 ```bash
-# 1. 解压提取图片（以 docx 为例）
-mkdir -p "docs/{需求}/unpacked/"
-unzip -o "原始文件/需求文档.docx" "word/media/image1.jpeg" "word/media/image2.png" -d "docs/{需求}/unpacked/"
-
-# 2. 用 understand_image 逐张识别
-# 注意：image2.png 如果是水印（重复文字），仍需处理并在报告中标注
-python -c "
-from pathlib import Path
-imgs = list(Path('docs/{需求}/unpacked/word/media/').glob('*'))
-for img in imgs:
-    print(f'图片: {img.name}')
-"
+python .claude/skills/dw-requirement-analysis/scripts/extract_images.py "原始文件/需求文档.docx" --output-dir "docs/{需求}/unpacked/"
 ```
 
-#### 4.2 PDF 文件
-
-PDF 内嵌图片需用 PDF 阅读器或 pdfplumber 提取（见 document-skills:pdf）。
-
-#### 4.3 独立图片文件（PNG/JPG/Screenshot 等）
-
-直接用 `understand_image` 提取，存入 `_images.md`。
+**支持格式**：PDF、DOCX、XLSX、PPTX
 
 ### 5. 图片处理强制规则
 
 | 规则 | 说明 |
 |------|------|
-| **强制提取** | docx/xlsx/pptx 中的图片必须先解压提取为独立文件，再调用 `understand_image` |
+| **强制提取** | docx/xlsx/pptx/pdf 中的图片必须先调用脚本提取，再调用 `understand_image` |
 | **全量处理** | 所有图片（含水印图）都必须处理，不得跳过 |
 | **水印标注** | 若图片为水印/重复文字，在 `需求原始内容.md` 中标注「水印图，无有用信息」 |
 | **直接合并** | 图片描述直接 append 到 `需求原始内容.md`，不再生成中间文件 |
