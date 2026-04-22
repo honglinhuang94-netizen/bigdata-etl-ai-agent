@@ -1,6 +1,6 @@
 # 数仓协作单一入口（Canonical Reference）
 
-> **version**: 0.2.9  
+> **version**: 0.2.10  
 > **last_updated**: 2026-04-18  
 
 ## 本文定位（必读）
@@ -51,7 +51,7 @@
 | 技能 | `skill.md` 中 `version` | 说明 |
 |------|-------------------------|------|
 | data-asset-search | `0.1.2` | 数据资产搜索 |
-| dw-requirement-analysis | `0.2.3` | 需求分析（新增Step 7.5提取JOIN关联条件） |
+| dw-requirement-analysis | `0.2.4` | 需求分析（图片强制提取；新增Step 7.5提取JOIN关联条件） |
 | dw-requirement-review | `0.1.0` | 需求分析审查（完整性检查清单/口径歧义/DDL提取/计算层级） |
 | dw-model | `0.2.1` | 数仓建模（关联条件传递；设计与分环境 DDL；HIVE/MC/STARROCKS/HOLO） |
 | dw-dev | `0.1.2` | 数仓开发（ETL须完整实现JOIN关联条件） |

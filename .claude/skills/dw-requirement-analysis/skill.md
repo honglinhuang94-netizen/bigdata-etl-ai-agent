@@ -8,8 +8,8 @@ description: |
 
   本技能负责：Step 0–7（业务域、维度、粒度、指标、调度、业务过程、历史、来源、资产核验、Mapping）；
   新表第十章与待确认闭环细则见 dw-requirement-supplement.md。
-version: "0.2.3"
-last_updated: 2026-04-17
+version: "0.2.4"
+last_updated: 2026-04-22
 ---
 
 > 多角色：默认由 **[agent-dw-requirement.md](../../agents/agent-dw-requirement.md)** 执行（找表另见同文件内 `data-asset-search`）；Claude Code **`name`：`agent_dw_requirement`**。
@@ -148,7 +148,7 @@ python ../data-asset-search/scripts/query_asset.py --table-name "表名" --sourc
 | 步骤 | 操作 | 产物 |
 |------|------|------|
 | **T0-a** | 调用对应 `document-skills`（pdf/docx/xlsx/pptx）提取文本内容 | 存入 `docs/{需求}/AI_{原始文件名}.md`（如 `AI_需求文档.docx.md`） |
-| **T0-b** | 图片素材（PNG/JPG/Screenshot 等）用 `understand_image` 提取描述 | 存入 `docs/{需求}/AI_{原始文件名}_images.md` |
+| **T0-b** | **图片素材（PNG/JPG/Screenshot 等）必须提取并用 `understand_image` 识别** | 存入 `docs/{需求}/AI_{原始文件名}_images.md` |
 | **T0-c** | 将 T0-a + T0-b 内容合并 | 合并为 `docs/{需求}/需求原始内容.md` |
 | **T0-d** | 原始文件移动/复制到 | `docs/{需求}/原始文件/{原始文件名}`（保留原文件） |
 
@@ -160,18 +160,62 @@ AI_{原始文件名}_images.md   # 图片描述（单文件）
 需求原始内容.md              # 合并后统一入口（后续技能复用此文件）
 ```
 
-### 4. 示例
+### 4. 各文件类型图片提取方式
+
+#### 4.1 Word (.docx) / Excel (.xlsx) / PPT (.pptx) 等 ZIP 打包格式
+
+这类文件本质是 ZIP 压缩包，内部媒体文件在 `word/media/` 或 `ppt/media/` 目录。
+
+**提取步骤**：
+```bash
+# 1. 解压提取图片（以 docx 为例）
+mkdir -p "docs/{需求}/unpacked/"
+unzip -o "原始文件/需求文档.docx" "word/media/image1.jpeg" "word/media/image2.png" -d "docs/{需求}/unpacked/"
+
+# 2. 用 understand_image 逐张识别
+# 注意：image2.png 如果是水印（重复文字），仍需处理并在报告中标注
+python -c "
+from pathlib import Path
+imgs = list(Path('docs/{需求}/unpacked/word/media/').glob('*'))
+for img in imgs:
+    print(f'图片: {img.name}')
+"
+```
+
+#### 4.2 PDF 文件
+
+PDF 内嵌图片需用 PDF 阅读器或 pdfplumber 提取（见 document-skills:pdf）。
+
+#### 4.3 独立图片文件（PNG/JPG/Screenshot 等）
+
+直接用 `understand_image` 提取，存入 `_images.md`。
+
+### 5. 图片处理强制规则
+
+| 规则 | 说明 |
+|------|------|
+| **强制提取** | docx/xlsx/pptx 中的图片必须先解压提取为独立文件，再调用 `understand_image` |
+| **全量处理** | 所有图片（含水印图）都必须处理，不得跳过 |
+| **水印标注** | 若图片为水印/重复文字，需在 `_images.md` 中标注「水印图，无有用信息」 |
+| **内容合并** | T0-b 的图片描述必须完整写入 `AI_{原始文件名}_images.md`，再合并入 `需求原始内容.md` |
+| **表格数据** | 若图片含表格结构，必须提取表格内容（字段名、类型、数据样例）写入图片描述 |
+
+### 6. 示例
 
 ```
 docs/营销报表/
 ├── 原始文件/
 │   └── 需求文档.docx        # 原始文件保留
-├── AI_需求文档.docx.md      # AI 提取内容
-├── AI_需求文档.docx_images.md  # 图片描述
+├── unpacked/
+│   └── word/media/
+│       ├── image1.jpeg       # 解压出的图片
+│       └── image2.png       # 解压出的图片
+├── AI_需求文档.docx.md      # AI 提取文本内容
+├── AI_需求文档.docx_images.md  # 图片描述（含 understand_image 识别结果）
 └── 需求原始内容.md          # 合并后统一入口
 ```
 
-### 5. 注意事项
+### 7. 注意事项
 
 - **原始文档必须保留**，不得覆盖或删除
 - **图片须同步处理**，用 `understand_image` 提取视觉信息并写入 `_images.md`
