@@ -102,7 +102,7 @@ DWD/DWS/DM 须显式 **PK** 且与 Grain 一致（见需求报告）。
 | 其它（财务、供应链等） | Hive | StarRocks |
 
 - **分环境维护 DDL 文件**：
-  - `src/HIVE_DDL.sql` → ODS/DWD/DWS/DM（Hive/Lakehouse）；**所有业务域均需生成**
+  - `src/HIVE_DDL.sql` → ODS/DWD/DWS/DM（Hive/Lakehouse）；**仅非营销/售后生成**（财务、供应链等）
   - `src/MC_DDL.sql` → ODS/DWD/DWS/DM（MaxCompute/ODPS）；**仅营销/售后生成**
   - `src/STARROCKS_DDL.sql` → StarRocks 物理表（加速层）；**仅非营销/售后业务域生成**
   - `src/HOLO_DDL.sql` → Hologres 内部物理表 + Foreign Table `_outer`（加速层）；**仅营销/售后生成**
