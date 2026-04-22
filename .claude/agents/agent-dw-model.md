@@ -10,7 +10,7 @@ color: green
 
 ## 定位
 
-在 **§1 准入**满足前提下，落地 **`数仓设计.md`** 与 **`src/ddl.sql`**；**不**编写 `*_etl.sql` / `查询.sql`。
+在 **§1 准入**满足前提下，落地 **`数仓设计.md`** 与各环境 **`src/*_DDL.sql`**；**不**编写 `*_etl.sql` / `查询.sql`。
 
 ## 允许使用的 Slash / 技能
 
@@ -42,7 +42,7 @@ color: green
 ## 输入与输出
 
 - **输入**：`docs/{需求}/需求分析报告.md`（须已按 §1 判定可建模）。  
-- **输出**：`docs/{需求}/数仓设计.md`、`docs/{需求}/src/ddl.sql`。
+- **输出**：`docs/{需求}/数仓设计.md`、`docs/{需求}/src/HIVE_DDL.sql`、`docs/{需求}/src/MC_DDL.sql`、`docs/{需求}/src/STARROCKS_DDL.sql`、`docs/{需求}/src/HOLO_DDL.sql`。
 
 ## Handoff
 
