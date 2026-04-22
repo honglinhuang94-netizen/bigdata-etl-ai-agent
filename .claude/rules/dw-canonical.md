@@ -37,7 +37,7 @@
 | `/dw-dev` | dw-dev | 数仓开发（ETL、`查询.sql`、加速层 SQL） |
 | `/dw-test` | dw-test | 数仓测试（`测试文档.md`、回归/对账） |
 | `/dw-review` | dw-review | 规范审查（**阶段一**/ **阶段二**；模式 **full** / **verify-fix**，见 `dw-workflow` §3.1 审查与修正闭环） |
-| `/dw-orchestrate` | — | **非技能**：主控子代理链**可复用编排**（Read 模板 `.claude/templates/orchestrator-pipeline-prompt.md`，按用户填入需求目录与附件） |
+| `/dw-orc` | — | **非技能**：主控子代理链**可复用编排**（Read 模板 `.claude/templates/orchestrator-pipeline-prompt.md`，按用户填入需求目录与附件） |
 
 ### Slash 命令文件（`.claude/commands/*.md`）
 

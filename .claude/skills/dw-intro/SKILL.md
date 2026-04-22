@@ -32,7 +32,7 @@ last_updated: 2026-04-22
 | `/dw-review` | 阶段一（DDL）、阶段二（ETL）规范审查，输出审查报告 |
 | `/dw-test` | 生成测试文档、回归测试、对账 SQL |
 | `/data-asset-search` | 在 Hive/ODPS 中搜索表资产，按表名找表 |
-| `/dw-orchestrate` | 多需求同流程时的主控调度 |
+| `/dw-orc` | 多需求同流程时的主控调度 |
 
 ---
 
@@ -144,7 +144,7 @@ last_updated: 2026-04-22
 | 检查代码规范 | `/dw-review` |
 | 生成测试用例 | `/dw-test` |
 | 找表 | `/data-asset-search` |
-| 多需求并行开发 | `/dw-orchestrate` |
+| 多需求并行开发 | `/dw-orc` |
 
 ---
 
