@@ -13,7 +13,7 @@ color: purple
 
 # Agent：`agent_dw_orchestrator`（主控）
 
-> version: 0.2.0  
+> version: 0.3.0  
 > last_updated: 2026-04-22
 
 ## 定位
@@ -73,12 +73,74 @@ color: purple
 
 ## 任务追踪（TodoWrite）
 
-收到需求后，主控**必须**用 Cursor/Claude Code 的 **`TodoWrite`** 工具管理进度：
+收到需求后，主控**必须**用 Cursor/Claude Code 的 **`TodoWrite`** 工具管理进度。
+
+### 执行原则：一需求 = 一会话
+
+- **同一需求独占一个会话**，TaskList 天然隔离，不与其他需求共用
+- 不同需求开**新会话**分别处理，通过 `docs/{需求}/task_plan.md` 落盘状态
+- 会话退出后 TaskList 丢失，可通过 `task_plan.md` 恢复
+
+### TaskCreate 双重校验（防止重复）
+
+**每次新建需求前必做**：
+
+```
+Step 1: 检查 docs/{需求}/task_plan.md 是否存在
+         ↓ 存在 → 读取已有状态，不重新 TaskCreate，按文件恢复
+         ↓ 不存在
+Step 2: 扫描当前 TaskList，subject 含需求目录的 T0-T7
+         ↓ 有 → 复用已有，不重复创建
+         ↓ 无 → 正常创建
+```
+
+### 串行创建 + 实时记录映射
+
+T0~T7 **必须串行创建**（每次等响应），确保 taskId 严格递增：
+
+```
+T0 创建 → taskId=1 → 立即记录：T0→1
+T1 创建 → taskId=2 → 立即记录：T1→2
+T2 创建 → taskId=3 → 立即记录：T2→3
+...
+T7 创建 → taskId=8 → 立即记录：T7→8
+```
+
+**禁止**并行创建（会导致 ID 乱序）。
+
+### 状态更新规则
 
 1. **创建任务链**：T0~T7 初始状态为 `pending`，T0 置为 `in_progress`。
 2. **委派任务时**：把当前任务状态改为 `in_progress`。
 3. **任务完成时**：当前任务 → `completed`；下一任务 → `in_progress`。
 4. **阻塞场景**：Blocker 未清零时保持 `pending`；用户授权草案后改为 `in_progress` 继续。
+5. **每次状态变更后立即落盘** `task_plan.md`，确保可恢复。
+
+### task_plan.md 落盘规范
+
+每个需求目录必须包含 `docs/{需求}/task_plan.md`，结构如下：
+
+```markdown
+# {需求名称} 任务计划
+
+> created: {时间}
+> status: {in_progress/completed}
+
+## 任务状态
+
+| 任务 | taskId | 状态 | 完成时间 |
+|------|--------|------|----------|
+| T0：需求原始内容提取 | 1 | in_progress | — |
+| T1：需求分析 | 2 | pending | — |
+| ... | ... | ... | ... |
+| T7：测试验证 | 8 | pending | — |
+
+## 当前阻塞项
+- {描述}
+
+## 历史记录
+- {时间} T{id} 完成，进入 T{id+1}
+```
 
 > 如需落盘文档形式的任务计划，使用 [task_plan.md](../templates/task_plan.md) 模板。
 
@@ -100,6 +162,14 @@ color: purple
 |------|------|------|
 | **A. 单会话编排** | 当前对话中用 `Agent(agent_dw_requirement)` 跑 T0/T1/T2，`Agent(agent_dw_model)` 跑 T3，以此类推。 | 无独立子 Agent 进程时可**声明角色**模拟；Claude Code 下优先 `Agent(type)`。 |
 | **B. 多会话分派** | 主控为每个子任务生成**简报**；新会话用 `claude --agent agent_dw_xxx`。 | 主控会话只做拆解与合并验收。 |
+
+### 推荐：C+A 混合方案
+
+**原则**：一需求 = 一会话，状态落盘 `task_plan.md`
+
+- **主控会话**（当前 `/dw-orc`）：负责新需求接入、T0 落盘、拆解子任务简报
+- **子会话**（各 `agent_dw_*` 独立会话）：处理具体任务，完成后回传结果
+- **状态恢复**：每次接入需求前先读 `docs/{需求}/task_plan.md`，有记录则按文件恢复，不重复创建任务链
 
 ### 子任务简报模板（供方式 B）
 
