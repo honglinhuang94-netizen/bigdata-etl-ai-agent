@@ -36,7 +36,7 @@
 | `/dw-model` | dw-model | 数仓建模（设计与 `src/*_DDL.sql`） |
 | `/dw-dev` | dw-dev | 数仓开发（ETL、`查询.sql`、加速层 SQL） |
 | `/dw-test` | dw-test | 数仓测试（`测试文档.md`、回归/对账） |
-| `/dw-review` | dw-review | 规范审查（**阶段一**/ **阶段二**；模式 **full** / **verify-fix**，见 `dw-workflow` §3.1 审查与修正闭环） |
+| `/dw-review` | dw-review | 规范审查（**DDL设计审查**/ **ETL查询审查**；模式 **full** / **verify-fix**，见 `dw-workflow` §3.1 审查与修正闭环） |
 | `/dw-orc` | — | **非技能**：主控子代理链**可复用编排**（Read 模板 `.claude/templates/orchestrator-pipeline-prompt.md`，按用户填入需求目录与附件） |
 
 ### Slash 命令文件（`.claude/commands/*.md`）
@@ -118,7 +118,7 @@
 | dw-model | `docs/{需求}/需求分析报告.md` **且** `docs/{需求}/需求分析审查.md`（Blocker=0 或 草案授权） | 须按 [dw-workflow.md §1 准入条件](./dw-workflow.md) 判定准入 |
 | dw-dev | `数仓设计.md`、任意 `*_DDL.sql` | 缺失则提示先执行 **dw-model** |
 | dw-test | `数仓设计.md`、`*_DDL.sql`；**审查门禁**见 [dw-workflow.md](./dw-workflow.md)**§5 开发与测试门禁** | 未满足门禁则**拒绝**正式落盘 `测试文档.md`（除非流程政策「带风险测试」授权） |
-| dw-review | 视阶段而定：阶段一至少 `数仓设计.md` + `*_DDL.sql`；阶段二含 ETL/查询脚本；**verify-fix** 须本阶段曾 **full** 且当前报告含待验 **Blocker** | 缺失则提示补全或降级阶段 / 先跑 **full** |
+| dw-review | 视阶段而定：DDL设计审查至少 `数仓设计.md` + `*_DDL.sql`；ETL查询审查含 ETL/查询脚本；**verify-fix** 须本阶段曾 **full** 且当前报告含待验 **Blocker** | 缺失则提示补全或降级阶段 / 先跑 **full** |
 
 ---
 
@@ -155,9 +155,9 @@
 
 | 场景 | 处理 |
 |------|------|
-| **阶段一** 通过 | 可进入 **dw-dev**；须后续执行 **阶段二** |
-| **阶段二** 通过（0 Blocker） | **门禁满足**，可进入 **dw-test**（有 ETL/查询场景；见 **§5.2 进入 dw-test 的前置审查**） |
-| 纯 DDL（无 ETL/查询）且 **阶段一** 通过（0 Blocker） | **门禁满足**，可进入 **dw-test**（见 **§5.2 进入 dw-test 的前置审查**） |
+| **DDL设计审查** 通过 | 可进入 **dw-dev**；须后续执行 **ETL查询审查** |
+| **ETL查询审查** 通过（0 Blocker） | **门禁满足**，可进入 **dw-test**（有 ETL/查询场景；见 **§5.2 进入 dw-test 的前置审查**） |
+| 纯 DDL（无 ETL/查询）且 **DDL设计审查** 通过（0 Blocker） | **门禁满足**，可进入 **dw-test**（见 **§5.2 进入 dw-test 的前置审查**） |
 | 审查不通过（第 1–2 轮） | 依审查报告修正 SQL/设计后重审 |
 | 第 2 轮后仍有关键 Blocker | **风险暴露**：向用户说明原因，请求人工或是否忽略 |
 | ≥3 轮仍不通过 | 输出最终审查报告，由人工决策是否继续 |

@@ -30,16 +30,16 @@ color: orange
 ## 禁止 / 边界
 
 - **不**调用 `/dw-model` 批量改 DDL 规避设计评审（结构变更须建模角与设计文档一致）。
-- **禁止**在写入/变更 ETL 或 `查询.sql` 后**不**执行 [dw-workflow.md §5.1](../rules/dw-workflow.md)：须**同轮**触发 **`/dw-review`（阶段二）** 并更新 `审查报告.md`。
+- **禁止**在写入/变更 ETL 或 `查询.sql` 后**不**执行 [dw-workflow.md §5.1](../rules/dw-workflow.md)：须**同轮**触发 **`/dw-review`（ETL查询审查）** 并更新 `审查报告.md`。
 
 ## 输入与输出
 
-- **输入**：`数仓设计.md`、`src/*_DDL.sql`；**推荐**阶段一审查已通过。
+- **输入**：`数仓设计.md`、`src/*_DDL.sql`；**推荐**DDL设计审查审查已通过。
 - **输出**：`docs/{需求}/src/*_etl.sql`、`docs/{需求}/src/查询.sql`（按设计）。
 
 ## Handoff
 
-- 脚本变更后 **必须** → **agent-dw-review**（**阶段二**）。
+- 脚本变更后 **必须** → **agent-dw-review**（**ETL查询审查**）。
 
 ## 必读链接
 

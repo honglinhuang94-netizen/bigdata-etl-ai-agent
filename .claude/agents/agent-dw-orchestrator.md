@@ -31,8 +31,8 @@ color: purple
 | 节点 | 触发时机 | 确认内容 |
 |------|----------|----------|
 | T2 需求审查 | 需求审查报告落地后 | Blocker=0 可进入建模 |
-| T4 阶段一审查 | 阶段一审查报告落地后 | 阶段一 0 Blocker 可进入开发 |
-| T6 阶段二审查 | 阶段二审查报告落地后 | 阶段二 0 Blocker 可进入测试 |
+| T4 DDL设计审查审查 | DDL设计审查审查报告落地后 | DDL设计审查 0 Blocker 可进入开发 |
+| T6 ETL查询审查审查 | ETL查询审查审查报告落地后 | ETL查询审查 0 Blocker 可进入测试 |
 | T7 测试 | 测试文档落地后 | 流程完成 |
 
 > 确认话术模板以 **[dw-workflow.md §6](../rules/dw-workflow.md)** 为唯一定义，本文件不重复。
@@ -57,9 +57,9 @@ color: purple
 | T1 | `agent_dw_requirement` | 同上 | `/dw-requirement-analysis`；必要时 `/data-asset-search` | **T0 已完成** | `需求分析报告.md` 等 |
 | T2 | `agent_dw_requirement` | 同上 | `/dw-requirement-review` | T1 已落盘 | `需求分析审查.md`（Blocker=0 可进 T3） |
 | T3 | `agent_dw_model` | `agent-dw-model.md` | `/dw-model`；技能 **`dw-model`** | [dw-workflow §1](../rules/dw-workflow.md) 准入 | `数仓设计.md`、`src/*_DDL.sql`（按业务域 2 个） |
-| T4 | `agent_dw_review` | `agent-dw-review.md` | `/dw-review` **阶段一** | T3 已落盘 | `审查报告.md` 更新 |
-| T5 | `agent_dw_dev` | `agent-dw-dev.md` | `/dw-dev`；技能 **`dw-dev`** | 设计与 DDL、阶段一闭环（推荐 0 Blocker） | `*_etl.sql`、`查询.sql` |
-| T6 | `agent_dw_review` | 同上 | `/dw-review` **阶段二** | T5 变更脚本 | `审查报告.md`（[dw-workflow §5](../rules/dw-workflow.md) 强制同窗） |
+| T4 | `agent_dw_review` | `agent-dw-review.md` | `/dw-review` **DDL设计审查** | T3 已落盘 | `审查报告.md` 更新 |
+| T5 | `agent_dw_dev` | `agent-dw-dev.md` | `/dw-dev`；技能 **`dw-dev`** | 设计与 DDL、DDL设计审查闭环（推荐 0 Blocker） | `*_etl.sql`、`查询.sql` |
+| T6 | `agent_dw_review` | 同上 | `/dw-review` **ETL查询审查** | T5 变更脚本 | `审查报告.md`（[dw-workflow §5](../rules/dw-workflow.md) 强制同窗） |
 | T7 | `agent_dw_test` | `agent-dw-test.md` | `/dw-test`；技能 **`dw-test`** | [dw-workflow §5.2](../rules/dw-workflow.md) 准入 | `测试文档.md` 等 |
 
 ### T0 执行要点
@@ -136,7 +136,7 @@ color: purple
 | 需求分析审查 | `agent_dw_requirement`（内部 `/dw-requirement-review`） |
 | 设计、DDL | `agent_dw_model`（内部 `/dw-model`） |
 | ETL、查询 | `agent_dw_dev`（内部 `/dw-dev`） |
-| 检查规范、阶段一/二审查 | `agent_dw_review`（内部 `/dw-review`） |
+| 检查规范、DDL设计审查/二审查 | `agent_dw_review`（内部 `/dw-review`） |
 | 测试、对账、测试文档 | `agent_dw_test`（内部 `/dw-test`） |
 
 ## 必读链接

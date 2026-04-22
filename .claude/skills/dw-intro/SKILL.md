@@ -14,7 +14,7 @@ last_updated: 2026-04-22
 本系统是**数仓智能建设助手**，支持中文自然语言交互，帮助你完成数仓建设的全流程：
 
 ```
-需求分析 → 需求审查 → 建模设计 → 阶段一审查 → ETL开发 → 阶段二审查 → 测试验证
+需求分析 → 需求审查 → 建模设计 → DDL设计审查审查 → ETL开发 → ETL查询审查审查 → 测试验证
 ```
 
 ---
@@ -29,7 +29,7 @@ last_updated: 2026-04-22
 | `/dw-requirement-review` | 审查需求报告的完整性、口径歧义、DDL 提取 |
 | `/dw-model` | 基于需求报告进行分层设计，输出数仓设计.md 和条件化 DDL |
 | `/dw-dev` | 编写 ETL 加工 SQL、加速层查询 SQL |
-| `/dw-review` | 阶段一（DDL）、阶段二（ETL）规范审查，输出审查报告 |
+| `/dw-review` | DDL设计审查（DDL）、ETL查询审查（ETL）规范审查，输出审查报告 |
 | `/dw-test` | 生成测试文档、回归测试、对账 SQL |
 | `/data-asset-search` | 在 Hive/ODPS 中搜索表资产，按表名找表 |
 | `/dw-orc` | 多需求同流程时的主控调度 |
@@ -45,9 +45,9 @@ last_updated: 2026-04-22
 2. /dw-requirement-analysis    ← 需求分析
 3. /dw-requirement-review      ← 需求审查（0 Blocker 后方可进入建模）
 4. /dw-model                   ← 建模设计 + 分环境 DDL（按业务域条件化）
-5. /dw-review（阶段一）        ← DDL 规范审查
+5. /dw-review（DDL设计审查）        ← DDL 规范审查
 6. /dw-dev                     ← ETL 开发
-7. /dw-review（阶段二）        ← ETL 规范审查（强制同窗）
+7. /dw-review（ETL查询审查）        ← ETL 规范审查（强制同窗）
 8. /dw-test                    ← 测试验证
 ```
 
@@ -126,7 +126,7 @@ last_updated: 2026-04-22
 | 协作入口（命令映射、版本、产物目录） | `.claude/rules/dw-canonical.md` |
 | 流程政策（准入 / 审查闭环 / 门禁 / 模式定义） | `.claude/rules/dw-workflow.md` |
 | 通用技术规范（分层 / 命名 / SQL / ALTER） | `.claude/rules/dw-common.md` |
-| 规范审查规则 ID（阶段一/二） | `.claude/rules/dw-review-rules.md` |
+| 规范审查规则 ID（DDL设计审查/二） | `.claude/rules/dw-review-rules.md` |
 | 需求审查规则 ID | `.claude/rules/dw-requirement-review-rules.md` |
 | 需求分析补充（新表第十章） | `.claude/rules/dw-requirement-supplement.md` |
 | 需求待确认闭环 | `.claude/rules/dw-requirement-confirmation.md` |

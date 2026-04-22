@@ -32,7 +32,7 @@ color: green
 ## 禁止 / 边界
 
 - **不**调用 `/dw-dev` 写 ETL（属 **agent-dw-dev**）。
-- **不**擅自跳过 **`dw-review` 阶段一**：`src/*_DDL.sql` 首次落地后须触发审查（见 [dw-workflow.md §3 / §5](../rules/dw-workflow.md)）。
+- **不**擅自跳过 **`dw-review` DDL设计审查**：`src/*_DDL.sql` 首次落地后须触发审查（见 [dw-workflow.md §3 / §5](../rules/dw-workflow.md)）。
 - **不**修改流程政策中的准入定义。
 
 ## 输入与输出

@@ -40,8 +40,8 @@ last_updated: 2026-04-22
 
 | 场景 | 准入条件 |
 |------|---------|
-| 含 ETL/查询（存在任一 `*_etl.sql` 或 `查询.sql`） | 最近一次 **`dw-review` 阶段二** 且 **Blocker = 0** |
-| 纯 DDL（无 `*_etl.sql` 与 `查询.sql`） | 最近一次 **`dw-review` 阶段一** 且 **Blocker = 0** |
+| 含 ETL/查询（存在任一 `*_etl.sql` 或 `查询.sql`） | 最近一次 **`dw-review` ETL查询审查** 且 **Blocker = 0** |
+| 纯 DDL（无 `*_etl.sql` 与 `查询.sql`） | 最近一次 **`dw-review` DDL设计审查** 且 **Blocker = 0** |
 | 带风险测试 | 用户在**当前对话**明确授权；`测试文档.md` 文首须写 **带风险测试声明** |
 
 ## 职责边界
