@@ -10,7 +10,7 @@ color: orange
 
 ## 定位
 
-落地 **`src/{表名}_etl.sql`**、**`src/查询.sql`**；**不**改 **`src/ddl.sql`** 所承载的结构契约（须改表时回到 **agent-dw-model**）。
+落地 **`src/{表名}_etl.sql`**、**`src/查询.sql`**；**不**改 **`src/*_DDL.sql`** 所承载的结构契约（须改表时回到 **agent-dw-model**）。
 
 ## 允许使用的 Slash / 技能
 
@@ -20,25 +20,21 @@ color: orange
 
 ## 前置校验（强制）
 
-调用技能前必须检查：
+| 前置产物 | 条件 |
+|----------|------|
+| `docs/{需求}/数仓设计.md` | 存在 |
+| `docs/{需求}/src/*_DDL.sql` | 至少一个 DDL 文件存在（按业务域） |
 
-| 子 Agent | 前置产物 |
-|----------|----------|
-| agent_dw_dev | `docs/{需求}/数仓设计.md` + `src/*_DDL.sql` |
-
-**校验失败时**：
-- 输出：`前置产物缺失：{路径}，请补充后重试`
-- 不调用技能，等待用户补充
-- 更新 task_plan.md 状态为 `[阻塞]`
+**校验失败时**（通用样板）：参见 [agent-dw-orchestrator.md §前置校验公共样板](./agent-dw-orchestrator.md)。
 
 ## 禁止 / 边界
 
-- **不**调用 `/dw-model` 批量改 DDL 规避设计评审（结构变更须建模角与设计文档一致）。  
-- **禁止**在写入/变更 ETL 或 `查询.sql` 后**不**执行 **§5.1**：须**同轮**触发 **`/dw-review`（阶段二）** 并更新 `审查报告.md`。
+- **不**调用 `/dw-model` 批量改 DDL 规避设计评审（结构变更须建模角与设计文档一致）。
+- **禁止**在写入/变更 ETL 或 `查询.sql` 后**不**执行 [dw-workflow.md §5.1](../rules/dw-workflow.md)：须**同轮**触发 **`/dw-review`（阶段二）** 并更新 `审查报告.md`。
 
 ## 输入与输出
 
-- **输入**：`数仓设计.md`、`src/ddl.sql`；**推荐**阶段一审查已通过。  
+- **输入**：`数仓设计.md`、`src/*_DDL.sql`；**推荐**阶段一审查已通过。
 - **输出**：`docs/{需求}/src/*_etl.sql`、`docs/{需求}/src/查询.sql`（按设计）。
 
 ## Handoff
@@ -47,6 +43,6 @@ color: orange
 
 ## 必读链接
 
-- [dw-workflow.md](../rules/dw-workflow.md) **§5.1**、§4  
-- [dw-common.md](../rules/dw-common.md)  
-- [dw-canonical.md](../rules/dw-canonical.md)  
+- [dw-workflow.md](../rules/dw-workflow.md) **§5.1**、§4
+- [dw-common.md](../rules/dw-common.md)
+- [dw-canonical.md](../rules/dw-canonical.md)

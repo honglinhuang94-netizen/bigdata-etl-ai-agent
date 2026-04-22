@@ -40,11 +40,7 @@ last_updated: 2026-04-10
 
 ## 数据源对照表
 
-| 业务领域 | 默认数据源 | 加速层 |
-|----------|------------|--------|
-| 营销 | ODPS（MaxCompute） | HOLOGRES |
-| 售后 | ODPS（MaxCompute） | HOLOGRES |
-| **其它领域** | **HIVE** | **StarRocks** |
+业务域 → 默认数据源 / 加速层 的唯一速查见 **[dw-canonical.md](../../rules/dw-canonical.md)「业务域与默认数据源」**。
 
 > ⚠️ **强制规则**：必须按业务领域对应的默认数据源查询，不得根据表名格式（如 `stg_`/`ods_`）或个人猜测来选择数据源。
 

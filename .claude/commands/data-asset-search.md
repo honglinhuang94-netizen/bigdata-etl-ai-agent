@@ -1,6 +1,6 @@
 ---
 name: data-asset-search
-description: 数据资产搜索（表名找表；技能版本以 .claude/rules/dw-canonical.md 为准）
+description: 数据资产搜索（表名找表；版本以对应 skill.md 为准）
 version: 0.1.2
 last_updated: 2026-04-12
 ---

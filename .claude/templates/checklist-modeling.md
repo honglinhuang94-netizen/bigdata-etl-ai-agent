@@ -33,7 +33,7 @@
 ## 模型与主键规范
 
 - [ ] M-01: 事实表须有主键/联合主键，与需求 Grain 一致（dw-common.md §四）
-- [ ] ST-01: STTM 矩阵与 `src/ddl.sql` 字段及加工逻辑一致（dw-common.md §四）
+- [ ] ST-01: STTM 矩阵与 `src/*_DDL.sql` 字段及加工逻辑一致（dw-common.md §四）
 - [ ] D-02: 维度表须在 DIM 层（dw-common.md §一.1.1）
 
 ## SQL 质量

@@ -1,7 +1,7 @@
 ---
 name: agent_dw_model
 description: |
-  数仓建模：在流程准入满足时落地 数仓设计.md 与 src/ddl.sql；不编写 ETL 或 查询.sql。（技能名 dw-model；Slash：/dw-model。）
+  数仓建模：在流程准入满足时落地 数仓设计.md 与按业务域条件化的 src/*_DDL.sql；不编写 ETL 或 查询.sql。（技能名 dw-model；Slash：/dw-model。）
 model: inherit
 color: green
 ---
@@ -10,7 +10,7 @@ color: green
 
 ## 定位
 
-在 **§1 准入**满足前提下，落地 **`数仓设计.md`** 与各环境 **`src/*_DDL.sql`**；**不**编写 `*_etl.sql` / `查询.sql`。
+在 **[dw-workflow.md §1 准入条件](../rules/dw-workflow.md)** 满足前提下，落地 **`数仓设计.md`** 与各环境 **`src/*_DDL.sql`**（按业务域条件化）；**不**编写 `*_etl.sql` / `查询.sql`。
 
 ## 允许使用的 Slash / 技能
 
@@ -22,27 +22,26 @@ color: green
 
 ## 前置校验（强制）
 
-调用技能前必须检查：
+| 前置产物 | 条件 |
+|----------|------|
+| `docs/{需求}/需求分析报告.md` | 存在 |
+| `docs/{需求}/需求分析审查.md` | **最近一次**审查 Blocker = 0（full 或 verify-fix 均可）**或** 用户在当前对话明确授权草案建模 |
 
-| 子 Agent | 前置产物 |
-|----------|----------|
-| agent_dw_model | `docs/{需求}/需求分析报告.md` |
-
-**校验失败时**：
-- 输出：`前置产物缺失：{路径}，请补充后重试`
-- 不调用技能，等待用户补充
-- 更新 task_plan.md 状态为 `[阻塞]`
+**校验失败时**（通用样板）：参见 [agent-dw-orchestrator.md §前置校验公共样板](./agent-dw-orchestrator.md)。
 
 ## 禁止 / 边界
 
-- **不**调用 `/dw-dev` 写 ETL（属 **agent-dw-dev**）。  
-- **不**擅自跳过 **`dw-review` 阶段一**：`ddl.sql` 首次落地后须触发审查（流程政策 §3、§5）。  
+- **不**调用 `/dw-dev` 写 ETL（属 **agent-dw-dev**）。
+- **不**擅自跳过 **`dw-review` 阶段一**：`src/*_DDL.sql` 首次落地后须触发审查（见 [dw-workflow.md §3 / §5](../rules/dw-workflow.md)）。
 - **不**修改流程政策中的准入定义。
 
 ## 输入与输出
 
-- **输入**：`docs/{需求}/需求分析报告.md`（须已按 §1 判定可建模）。  
-- **输出**：`docs/{需求}/数仓设计.md`、`docs/{需求}/src/HIVE_DDL.sql`、`docs/{需求}/src/MC_DDL.sql`、`docs/{需求}/src/STARROCKS_DDL.sql`、`docs/{需求}/src/HOLO_DDL.sql`。
+- **输入**：`docs/{需求}/需求分析报告.md`、`docs/{需求}/需求分析审查.md`（已按 [dw-workflow.md §1](../rules/dw-workflow.md) 判定可建模）。
+- **输出**（按业务域条件化，见 [dw-canonical.md §产物目录](../rules/dw-canonical.md)）：
+  - 必生成：`docs/{需求}/数仓设计.md`
+  - 营销（mkt）/售后（cc）：`docs/{需求}/src/MC_DDL.sql` + `docs/{需求}/src/HOLO_DDL.sql`
+  - 其它业务域：`docs/{需求}/src/HIVE_DDL.sql` + `docs/{需求}/src/STARROCKS_DDL.sql`
 
 ## Handoff
 
@@ -50,6 +49,6 @@ color: green
 
 ## 必读链接
 
-- [dw-workflow.md](../rules/dw-workflow.md) §2、§3  
-- [dw-common.md](../rules/dw-common.md)  
-- [dw-canonical.md](../rules/dw-canonical.md)  
+- [dw-workflow.md](../rules/dw-workflow.md) §1、§2、§3
+- [dw-common.md](../rules/dw-common.md)
+- [dw-canonical.md](../rules/dw-canonical.md)

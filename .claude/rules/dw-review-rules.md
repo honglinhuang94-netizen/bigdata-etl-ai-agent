@@ -1,7 +1,7 @@
 # 数仓规范审查规则
 
-> **version**: 0.4.3
-> **last_updated**: 2026-04-18
+> **version**: 0.4.4
+> **last_updated**: 2026-04-22
 > **协作索引**：[dw-canonical.md](./dw-canonical.md)。**规则正文数据源**：[dw-common.md](./dw-common.md)。
 > 适用范围：**`dw-review`** 技能、`modeling-review-report.md` 报告填写、`checklist-modeling.md` 自检。
 > 说明：**严重项 = Blocker**；**警告项 = Warning**。本文件仅含规则 ID、条款映射、检查逻辑、阶段适用性。Blocker 定义来源见 [dw-workflow.md](./dw-workflow.md) **§7.3 Blocker 定义来源**。
@@ -66,10 +66,10 @@
 
 | 规则ID | 校验逻辑（可自动化方向） |
 |--------|--------------------------|
-| ST-01 | 比对 `数仓设计.md` STTM 矩阵与 `src/ddl.sql`（字段名、类型、注释、主键），是否一致 |
-| N-01 | 正则校验 `src/ddl.sql` 中所有表名是否符合分层命名格式 |
+| ST-01 | 比对 `数仓设计.md` STTM 矩阵与 `src/*_DDL.sql`（字段名、类型、注释、主键），是否一致 |
+| N-01 | 正则校验 `src/*_DDL.sql` 中所有表名是否符合分层命名格式 |
 | N-02 | 对照 `dw-common.md` 全局固定缩写字典，校验业务域/主题域缩写合法性 |
-| D-02 | 表名与分层前缀判断（dim_ 开头且含维度属性 → 判定为DIM）；扫描 `src/ddl.sql` |
+| D-02 | 表名与分层前缀判断（dim_ 开头且含维度属性 → 判定为DIM）；扫描 `src/*_DDL.sql` |
 | F-01 | 扫描 DDL 是否含 etl_update_time |
 | F-03 | 正则 + SQL 保留字表扫描 DDL 字段名 |
 | F-04 | 扫描 DDL 字段类型，金额类字段（_amt）须 decimal，禁止 float/double |
@@ -79,14 +79,14 @@
 | M-01 | 对照需求分析报告 Grain 与 DDL 主键定义是否一致 |
 | P-01 | 扫描 DDL 分区定义（PARTITION BY），主分区字段须为 part_ymd/part_ym/part_yw |
 | S-01 | 若 `数仓设计.md` 已含同步/加速方案：检查文档表述是否满足外表/抽数红线；无则标「不适用」 |
-| E-01 | 扫描 `src/ddl.sql`，禁止出现物理库名（须用 ${db_xxx} 变量） |
+| E-01 | 扫描 `src/*_DDL.sql`，禁止出现物理库名（须用 ${db_xxx} 变量） |
 | C-01 | 检查 `数仓设计.md` 是否含 DQC 规则要点章节 |
-| C-02 | 检查 ddl.sql 是否有 ALTER 语句而非 CREATE TABLE |
+| C-02 | 检查 `*_DDL.sql` 是否有 ALTER 语句而非 CREATE TABLE |
 | C-03 | 检查新增字段是否有 NULL 或 DEFAULT 约束 |
 | D-04 | 检查 DWS 表是否被 2+ DM 表引用（依赖图分析） |
 | N-03 | 表名正则扫描，临时表须 _tmp 后缀，备份表须 _bak_yyyyMMdd 后缀 |
 | L-01 | 检查表属性（生命周期、保留策略）是否声明 |
-| E-03 | 扫描 `src/ddl.sql` 注释块是否含 Upstream/Schedule/Priority |
+| E-03 | 扫描 `src/*_DDL.sql` 注释块是否含 Upstream/Schedule/Priority |
 
 ### 阶段二适用（ETL/查询层面检查）
 
@@ -116,8 +116,8 @@
 
 | 类型 | 适用规则 ID | 说明 |
 |------|-------------|------|
-| Blocker | **ST-01, N-01, N-02, D-02, F-01, F-03, F-04, M-01** | 以需求报告 + 设计 + `src/ddl.sql` 为输入 |
-| Blocker | **E-01, P-01, F-06, F-07, F-08** | 扫描 `src/ddl.sql`（E-01 至少覆盖 ddl.sql；P-01/F-06~F-08 为新增覆盖） |
+| Blocker | **ST-01, N-01, N-02, D-02, F-01, F-03, F-04, M-01** | 以需求报告 + 设计 + `src/*_DDL.sql` 为输入 |
+| Blocker | **E-01, P-01, F-06, F-07, F-08** | 扫描 `src/*_DDL.sql`（E-01 至少覆盖 DDL 文件；P-01/F-06~F-08 为新增覆盖） |
 | Blocker | **S-01** | 若 `数仓设计.md` 含同步方案则审查文档红线；无则标「不适用」 |
 | Blocker | **D-01, D-03, D-05, F-05, Q-01, M-03, DQC-01, DQC-02, E-02** | **留待阶段二判定**；须在报告中「留待阶段二」逐条列出 |
 | Warning | **C-01, C-02, C-03, D-04, N-03, L-01** | 可检则检 |
@@ -130,7 +130,7 @@
 | 类型 | 适用规则 |
 |------|----------|
 | Blocker / Warning | **第一节、第二节全部规则** 按条文全文执行 |
-| **ST-01** | 完整三方：**需求 Mapping ↔ STTM ↔ `ddl.sql` + `*_etl.sql`（及已存在的 `查询.sql`）** |
+| **ST-01** | 完整三方：**需求 Mapping ↔ STTM ↔ `*_DDL.sql` + `*_etl.sql`（及已存在的 `查询.sql`）** |
 | **D-05, M-03, DQC-01, DQC-02, E-02** | 阶段二强制检查（新增 Blocker） |
 
 **阶段二通过（0 Blocker）**：进入 **dw-test** 的强制前置之一。
@@ -139,7 +139,7 @@
 
 | 时机 | 阶段 |
 |------|------|
-| `src/ddl.sql` 首次落地 / `dw-model` 闭环 | **阶段一**（须执行） |
+| `src/*_DDL.sql` 首次落地 / `dw-model` 闭环 | **阶段一**（须执行） |
 | `dw-dev` 写入或变更 `*_etl.sql`、`查询.sql` | **阶段二**（强制，须同轮执行） |
 | 用户仅说「检查规范」且目录下已有 ETL | 默认阶段二；仅有 DDL 且无 ETL → 阶段一 |
 

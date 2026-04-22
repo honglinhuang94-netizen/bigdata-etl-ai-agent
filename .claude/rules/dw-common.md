@@ -1,6 +1,6 @@
 # 数仓智能建设系统 强制通用规范
-> version: 0.1.5
-> last_updated: 2026-04-18
+> version: 0.1.6
+> last_updated: 2026-04-22
 > 适用范围: 全系统需求分析、数仓建模、SQL开发、规范审查全流程，所有动作必须严格遵守，无例外场景
 
 ---
@@ -207,7 +207,7 @@ ODS、DIM、DWD、DWS、DM（固定不变，无自定义）
 
 ## 九、存量表变更 (ALTER) 强制规范
 1.  **禁止直接覆盖 (Re-create)**：生产环境存量表变更必须使用 `ALTER TABLE ... ADD COLUMNS` 或 `ALTER TABLE ... CHANGE COLUMN`，禁止删表重建。
-2.  **变更记录**：`docs/{需求}/src/ddl.sql` 应包含变更语句，并在 `数仓设计.md` 中标注”变更项”（路径约定见 [dw-canonical.md](./dw-canonical.md)）。
+2.  **变更记录**：`docs/{需求}/src/*_DDL.sql`（对应业务域生成的 DDL 文件）应包含变更语句，并在 `数仓设计.md` 中标注”变更项”（路径约定见 [dw-canonical.md](./dw-canonical.md)）。
 3.  **向下兼容**：新增字段必须允许为 NULL 或提供默认值，不得影响存量 ETL 运行。
 
 ---

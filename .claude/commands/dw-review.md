@@ -1,8 +1,8 @@
 ---
 name: dw-review
 description: 数仓规范审查—分阶段；模式 full / verify-fix（§3.1）；规则正文以 .claude/rules/dw-common.md 为唯一数据源
-version: 0.4.1
-last_updated: 2026-04-17
+version: 0.4.2
+last_updated: 2026-04-22
 ---
 对应 Agent：`.claude/agents/agent-dw-review.md`。
 
