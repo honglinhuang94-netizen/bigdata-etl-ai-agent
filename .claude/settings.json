@@ -1,8 +1,7 @@
 {
-  "permissions": {},
-  "mcpServers": {
-    "claude-mem": {
-      "url": "http://localhost:37777/"
-    }
+  "permissions": {
+    "allow": [
+      "python .claude/skills/**/*"
+    ]
   }
 }
