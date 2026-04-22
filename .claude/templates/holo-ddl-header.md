@@ -48,31 +48,6 @@ COMMIT;
 -- 收集统计信息（建表后必须执行）
 ANALYZE TABLE ${DB_NAME}.${TABLE_NAME};
 
--- ====================================== 分区表语法（按需） =====================================
--- 分区表示例（PARTITION BY LIST）
-BEGIN;
-
-CREATE TABLE IF NOT EXISTS ${DB_NAME}.${TABLE_NAME}_part (
-    ${COLUMNS_DEFINITION},
-    etl_update_time TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    dt TEXT NOT NULL,
-    PRIMARY KEY (${PK_COLUMNS}, dt)
-)
-PARTITION BY LIST (dt)
-WITH (
-    orientation = 'column',
-    distribution_key = '${DISTRIBUTION_KEY}',
-    clustering_key = '${CLUSTERING_KEY}',
-    event_time_column = '${EVENT_TIME_COLUMN}'
-);
-
--- 创建子分区
-CREATE TABLE IF NOT EXISTS ${DB_NAME}.${TABLE_NAME}_part_20260101
-    PARTITION OF ${DB_NAME}.${TABLE_NAME}_part FOR VALUES IN ('20260101');
-
--- 更多子分区按需创建...
-
-COMMIT;
 
 -- ====================================== Hologres Foreign Table（外表） ======================================
 -- 外表（_outer 后缀）- 用于访问 MC/Hive 等外部数据源
