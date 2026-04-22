@@ -30,7 +30,7 @@ PARTITIONED BY (${PART_FIELD})
 LIFECYCLE ${LIFECYCLE_DAYS};
 
 -- ====================================== 聚簇表（按需，提升 JOIN 性能） =====================================
--- CLUSTERED BY 指定分桶字段，SORTED BY 指定桶内排序方式
+-- 注意：CLUSTERED BY / SORTED BY 须在 PARTITIONED BY 之后
 -- INTO N BUCKETS 指定桶数，通常设置为 64 或 128
 CREATE TABLE IF NOT EXISTS ${DB_NAME}.${TABLE_NAME}_clustered (
     ${COLUMNS_DEFINITION},
@@ -43,21 +43,21 @@ LIFECYCLE ${LIFECYCLE_DAYS};
 
 -- ====================================== 事务表（Delta Table，按需） =====================================
 -- TBLPROPERTIES 设置 transactional=true 后支持行级更新/删除
--- 需要指定写入 bucket 数 write.bucket.num
+-- 注意：PRIMARY KEY NOT ENFORCED 须在 PARTITIONED BY 之后，TBLPROPERTIES 之前
 CREATE TABLE IF NOT EXISTS ${DB_NAME}.${TABLE_NAME}_delta (
     ${COLUMNS_DEFINITION},
-    etl_update_time TIMESTAMP COMMENT '数据最后更新时间',
-    PRIMARY KEY (${PK_COLUMNS}) NOT ENFORCED
+    etl_update_time TIMESTAMP COMMENT '数据最后更新时间'
 )
 COMMENT '${TABLE_COMMENT}'
 PARTITIONED BY (${PART_FIELD})
+PRIMARY KEY (${PK_COLUMNS}) NOT ENFORCED
 TBLPROPERTIES (
     "transactional" = "true",
     "write.bucket.num" = "${WRITE_BUCKET_NUM}"
 );
 
 -- ====================================== ETL 逻辑示例 =============================================
--- INSERT OVERWRITE 写入分区数据
+-- INSERT OVERWRITE 写入分区数据（注意 PARTITION 后的括号）
 SET odps.sql.type.system.odps2 = true;
 INSERT OVERWRITE TABLE ${DB_NAME}.${TABLE_NAME} PARTITION (${PART_FIELD})
 SELECT
