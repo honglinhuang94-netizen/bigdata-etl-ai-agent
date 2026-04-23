@@ -67,13 +67,13 @@ last_updated: 2026-04-22
    | Word (.docx/.doc) | pandoc 转换为 Markdown；extract_images.py 提取图片 |
    | Excel (.xlsx/.xls) | document-skills:xlsx 读取数据；extract_images.py 提取图片 |
    | PPT (.pptx) | document-skills:pptx 提取内容；extract_images.py 提取图片 |
-   | 图片 (.png/.jpg/.jpeg/.gif/.bmp/.webp) | 直接读取，用 Claude 多模态能力深度提取，append 到 `需求原始内容.md` |
+   | 图片 (.png/.jpg/.jpeg/.gif/.bmp/.webp) | 调用 `image-extract` 技能提取文字，append 到 `需求原始内容.md` |
 
 3. **图片提取**（文档内嵌图片必须走此脚本）：
    ```bash
    python .claude/skills/dw-requirement-analysis/scripts/extract_images.py "附件路径" --output-dir "docs/{需求}/unpacked/"
    ```
-   然后用 `understand_image` 逐张识别，**直接 append** 图片描述到 `需求原始内容.md`（不单独生成 `_images.md`）。
+   然后用 `image-extract` 技能逐张识别，**直接 append** 图片描述到 `需求原始内容.md`（不单独生成 `_images.md`）。
 
 4. **原始文件保留**：复制原始文件到 `docs/{需求}/原始文件/{文件名}`。
 
@@ -83,7 +83,7 @@ last_updated: 2026-04-22
 
 | 规则 | 说明 |
 |------|------|
-| **强制提取** | docx/xlsx/pptx/pdf 中的图片必须先调用脚本提取，再用 `understand_image` 处理 |
+| **强制提取** | docx/xlsx/pptx/pdf 中的图片必须先调用脚本提取，再用 `image-extract` 技能处理 |
 | **全量处理** | 所有图片（含水印图）都必须处理，不得跳过 |
 | **水印标注** | 若图片为水印/重复文字，在 `需求原始内容.md` 中标注「水印图，无有用信息」 |
 | **直接合并** | 图片描述直接 append 到 `需求原始内容.md`，不再生成中间文件 |
