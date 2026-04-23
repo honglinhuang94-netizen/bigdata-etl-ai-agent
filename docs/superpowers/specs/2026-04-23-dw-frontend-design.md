@@ -1,8 +1,8 @@
 # 数仓智能建设系统 - 前端设计文档
 
-> version: 0.1.0
+> version: 0.2.0
 > last_updated: 2026-04-23
-> 状态: 已确认
+> 状态: 设计中（UI 规范已更新）
 
 ---
 
@@ -414,7 +414,375 @@ model Agent {
 
 ---
 
-## 七、子项目执行计划
+## 七、UI 设计规范
+
+### 7.1 设计理念
+
+**简约大方、科技感、紫色黑色渐变**
+
+- 简约克制：去除多余装饰，强调内容本身
+- 科技质感：通过渐变、光影、几何线条营造未来感
+- 紫色主调：深邃的紫黑渐变，配合霓虹紫点缀
+- 精致细节：动效、间距、圆角都经过仔细推敲
+
+### 7.2 色彩系统
+
+```css
+:root {
+  /* 深色主题（默认） */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-tertiary: #1a1a25;
+  --bg-elevated: #22222f;
+
+  --text-primary: #f0f0f5;
+  --text-secondary: #a0a0b0;
+  --text-muted: #606070;
+
+  --accent-primary: #8b5cf6;      /* 紫色 */
+  --accent-secondary: #a78bfa;    /* 浅紫 */
+  --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #8b5cf6 100%);
+  --accent-glow: 0 0 20px rgba(139, 92, 246, 0.4);
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.15);
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
+}
+
+[data-theme="light"] {
+  --bg-primary: #fafafa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f5f5f7;
+  --bg-elevated: #ffffff;
+
+  --text-primary: #1a1a1f;
+  --text-secondary: #6b6b7b;
+  --text-muted: #9b9bab;
+
+  --accent-primary: #7c3aed;
+  --accent-secondary: #8b5cf6;
+  --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #7c3aed 100%);
+  --accent-glow: 0 4px 20px rgba(124, 58, 237, 0.2);
+
+  --border-subtle: rgba(0, 0, 0, 0.04);
+  --border-default: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.12);
+}
+```
+
+### 7.3 字体系统
+
+```css
+/* 标题字体 - 有科技感的几何无衬线 */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap');
+
+/* 正文字体 - 清晰易读 */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+/* 代码字体 */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* 字号阶梯 */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+}
+```
+
+### 7.4 间距与圆角
+
+```css
+:root {
+  /* 间距 */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+}
+```
+
+### 7.5 动效规范
+
+```css
+:root {
+  /* 缓动函数 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 动画时长 */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+}
+
+/* 通用过渡 */
+* {
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+/* 页面加载动画示例 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeInUp var(--duration-slow) var(--ease-out) forwards;
+}
+
+/* 悬停光效 */
+.hover-glow:hover {
+  box-shadow: var(--accent-glow);
+}
+
+/* 渐变边框动画 */
+.gradient-border {
+  position: relative;
+  background: var(--bg-secondary);
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--accent-gradient);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+```
+
+### 7.6 组件设计
+
+#### 按钮
+
+```css
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--accent-gradient);
+  color: white;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(139, 92, 246, 0.4);
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-hover);
+}
+```
+
+#### 卡片
+
+```css
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--border-default);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+```
+
+#### 输入框
+
+```css
+.input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+```
+
+### 7.7 布局视觉规范
+
+#### 侧边栏
+
+```
+┌──────────────────────────────────────────────────────┐
+│  工作空间切换器 (workspace selector)                  │
+├──────────────────────────────────────────────────────┤
+│  🔍 搜索                                            │
+├──────────────────────────────────────────────────────┤
+│                                                      │
+│  📊 概览                                            │
+│                                                      │
+│  📋 需求 ─────────────────────────────────           │
+│     · 全部需求                                       │
+│     · 我创建的                                       │
+│     · 待审核                                         │
+│                                                      │
+│  ✅ 审查                                            │
+│                                                      │
+│  📄 文档                                            │
+│                                                      │
+│  ⚙️  设置                                           │
+│     · 技能配置                                       │
+│     · Agent                                        │
+│     · 工作空间设置                                   │
+│                                                      │
+└──────────────────────────────────────────────────────┘
+```
+
+#### 页面布局
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ Header: Logo | 面包屑 | 搜索框 | 主题切换 | 通知 | 用户头像   │
+├────────────┬─────────────────────────────────────────────────┤
+│            │  Page Header                                    │
+│  Sidebar   │  ─────────────────────────────────────────────  │
+│            │                                                 │
+│  (可折叠)   │  Content Area                                  │
+│            │  (卡片式布局 / 列表 / 表格)                       │
+│            │                                                 │
+│            │                                                 │
+│            │                                                 │
+└────────────┴─────────────────────────────────────────────────┘
+```
+
+### 7.8 登录页设计
+
+**视觉特点：**
+- 全屏渐变背景（紫色→黑色对角渐变）
+- 居中卡片式登录框，带玻璃拟态效果（backdrop-filter: blur）
+- 动画粒子/光点背景效果
+- 简洁的表单，带输入框聚焦光效
+
+```css
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a0a20 50%, #0a0a0f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景光效 */
+.login-page::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+  top: -200px;
+  right: -200px;
+  animation: pulse 8s ease-in-out infinite;
+}
+
+.login-card {
+  background: rgba(18, 18, 26, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  padding: var(--space-10);
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  z-index: 1;
+}
+```
+
+### 7.9 Markdown 编辑器设计
+
+**编辑模式：**
+- 左右分栏：编辑 | 预览
+- 顶部工具栏（格式化按钮）
+- 支持代码高亮
+- 紫色主题的代码块背景
+
+**预览模式：**
+- 干净的阅读体验
+- 标题锚点导航
+- 表格/列表/代码块的精致样式
+
+---
+
+## 八、子项目执行计划
 
 ### 子项目 1：基础平台（`feature/dw-frontend-base`）
 
@@ -440,7 +808,7 @@ model Agent {
 
 ---
 
-## 八、后续扩展点
+## 九、后续扩展点
 
 - 实时协作编辑（WebSocket）
 - 统一认证对接（LDAP/SSO）
@@ -450,4 +818,5 @@ model Agent {
 
 ---
 
-> **变更历史**：待补充
+> **变更历史**：
+> - 0.2.0 (2026-04-23): 添加 UI 设计规范（色彩/字体/动效/组件/布局）
