@@ -46,17 +46,40 @@ python sql_lookup.py {table_name}
      层级：DWD
      路径：dwd_pro/code/sql/dwd_scm_promkt_drp_sales_1234567.sql
 
-     📌 来源表：ods_ass_saleorder、dim_product、dim_store
-     📌 分区字段：part_ymd
-     📌 调度周期：日更（P1）
-     📌 最后更新：2026-04-20
+【2】来源表：
+     dwd_crm_csm_consumer_merge_dly
+     dwd_crm_csm_serialization_repair_merge_dly
+     dim_crm_country
+     dim_crm_material
 
-     核心逻辑：
-     SELECT order_id, customer_id, sales_amt
-     FROM ods_ass_saleorder a
-     JOIN dim_product b ON a.product_id = b.product_id
-     WHERE a.part_ymd = '${bizdate}'
-     （完整逻辑见附件）
+【3】 分区字段：part_ym
+【4】 最后更新：2026-04-23
+
+【5】 加工逻辑
+     ①目标表写入：dwd_xxx_dly
+     ②关联逻辑：
+        - LEFT JOIN xxx t2: ON t1.field=t2.field
+        - INNER JOIN dim_xxx t4: ON t1.code=t4.code
+     ③字段加工：
+        - CASE WHEN 条件表达式：N处
+        - COALESCE 空值处理：N处
+        - 聚合函数：SUM/MAX/COUNT
+     ④分组粒度：field1, field2, field3
+     ⑤分区过滤：t1.part_ymd>=TRUNC('${date_sub_200}','MM')
+
+【6】 关键字段映射：
+     目标字段    来源
+     IMEI    t2.ExportIMEI
+     countrycode    t4.country_code
+     materialcode    t5.material_code
+
+【7】 核心逻辑摘要：
+     insert overwrite table dwd_xxx_dly partition(part_ym)
+     select
+         t.orderno
+         ,t.field1
+         ,max(case when is_flag=1 then nvl(t.qty,0) else 0 end) xxx
+     ...（共N行，完整逻辑见 sql_doc/ 目录）
 ```
 
 ## 配置

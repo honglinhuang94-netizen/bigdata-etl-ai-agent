@@ -4,7 +4,6 @@ GitLab API 客户端
 提供 tree 列表、文件获取、最后更新时间查询
 """
 
-import base64
 import os
 import requests
 from typing import Optional
@@ -31,22 +30,31 @@ def _url_encoded_project():
 
 
 def list_directory(path: str) -> list[dict]:
-    """列出指定路径下的所有文件/目录（扁平列表）"""
+    """列出指定路径下的所有文件/目录（扁平列表，自动处理分页）"""
     url = f"{_GITLAB_BASE}/projects/{_url_encoded_project()}/repository/tree"
-    params = {"path": path, "ref": _BRANCH, "per_page": 100}
-    resp = requests.get(url, headers=_headers(), params=params, timeout=30)
-    resp.raise_for_status()
-    return resp.json()
+    all_entries = []
+    page = 1
+    while True:
+        params = {"path": path, "ref": _BRANCH, "per_page": 100, "page": page}
+        resp = requests.get(url, headers=_headers(), params=params, timeout=30)
+        resp.raise_for_status()
+        data = resp.json()
+        if not data:
+            break
+        all_entries.extend(data)
+        if len(data) < 100:
+            break
+        page += 1
+    return all_entries
 
 
 def get_file(path: str) -> str:
-    """获取文件内容（Base64 编码需解码）"""
-    url = f"{_GITLAB_BASE}/projects/{_url_encoded_project()}/repository/files/{path.replace('/', '%2F')}"
+    """获取文件内容（raw 文本）"""
+    url = f"{_GITLAB_BASE}/projects/{_url_encoded_project()}/repository/files/{path.replace('/', '%2F')}/raw"
     params = {"ref": _BRANCH}
     resp = requests.get(url, headers=_headers(), params=params, timeout=30)
     resp.raise_for_status()
-    data = resp.json()
-    return base64.b64decode(data["content"]).decode("utf-8")
+    return resp.text
 
 
 def get_file_last_commit(path: str) -> Optional[str]:
