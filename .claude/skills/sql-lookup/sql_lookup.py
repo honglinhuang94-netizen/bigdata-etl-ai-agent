@@ -12,7 +12,7 @@ import sys
 import argparse
 from pathlib import Path
 
-# 添加 scripts 目录到路径
+# 添加 skills/sql-lookup 目录到路径
 _SCRIPT_DIR = Path(__file__).parent.resolve()
 sys.path.insert(0, str(_SCRIPT_DIR))
 
@@ -21,8 +21,8 @@ try:
 except ImportError:
     load_dotenv = None
 
-from . import gitlab_client
-from . import sql_parser
+from scripts import gitlab_client
+from scripts import sql_parser
 
 
 # 层级 → 搜索路径列表

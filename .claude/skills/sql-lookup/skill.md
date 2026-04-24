@@ -30,7 +30,7 @@ last_updated: 2026-04-24
 
 ```bash
 cd .claude/skills/sql-lookup
-python scripts/sql_lookup.py {table_name}
+python sql_lookup.py {table_name}
 ```
 
 ### 3. 处理结果
