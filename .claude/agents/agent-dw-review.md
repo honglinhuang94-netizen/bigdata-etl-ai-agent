@@ -28,18 +28,21 @@ color: yellow
 |------|----------|
 | DDL设计审查 | `src/*_DDL.sql`（至少一个）、`数仓设计.md` |
 | ETL查询审查 | `src/*_etl.sql` 或 `src/查询.sql`（至少一个） |
-| verify-fix | 当前阶段已出现过至少一次 **full**；`审查报告.md` 中 Blocker > 0 |
 
 **校验失败时**（通用样板）：参见 [agent-dw-orchestrator.md §前置校验公共样板](./agent-dw-orchestrator.md)。
 
-## 审查前防自循环（精简）
+## 审查前信息收集（标准化执行）
 
-> 完整规则见 [dw-review-rules.md §3.5](../rules/dw-review-rules.md)。执行摘要：
+> full/verify-fix 决策由主控做出，本 agent 只执行。
 
-1. **读取当前文件**：`数仓设计.md`、`src/*_DDL.sql`（ETL查询审查另读 `*_etl.sql`、`查询.sql`）、`审查报告.md`。
-2. **对比历史 vs 当前**：grep/片段证据；区分「已修正」「仍失败」「误判」。
-3. **只基于当前文件内容下结论**：不得将已在上游修正的旧描述重复报为 Blocker。
-4. **停损**：verify-fix 控制在少量轮次；证据不足按 [modeling-review-report.md §六](../templates/modeling-review-report.md) 标 **⚠证据不足待人工**。
+主控调用时传入：
+- **审查模式**（full / verify-fix）
+- **审查阶段**（DDL设计审查 / ETL查询审查）
+
+本 agent 执行：
+1. 按 dw-review-rules.md 执行对应审查
+2. 更新 `审查报告.md`
+3. 回传：产物路径、Blocker数量、待决事项摘要
 
 ## 输出要求
 
@@ -52,3 +55,15 @@ color: yellow
 - **Blocker > 0** → 按规则归属退回 **agent-dw-model**（DDL/设计）或 **agent-dw-dev**（ETL）。
 - **ETL查询审查 0 Blocker**（full 或 verify-fix 终态，且已更新 `审查报告.md`）→ **agent-dw-test**（须满足 [dw-workflow.md §5.2](../rules/dw-workflow.md)）。
 - **verify-fix** 完成后无论是否清零 → 调用方应拿到**已落盘**的 `审查报告.md`（含 §六）。
+
+---
+
+## 子Agent标准化执行原则
+
+本 agent（子Agent）遵循以下执行原则：
+
+- **收集信息**：读取前置文件，执行审查，更新产物
+- **不做决策**：full/verify-fix 选择、阶段进入判定均由主控做出
+- **回传标准化**：产物路径 + Blocker数量 + 待决事项摘要
+
+> 主控决策逻辑见 `agent-dw-orchestrator.md`。
