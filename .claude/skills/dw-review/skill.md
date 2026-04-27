@@ -86,12 +86,6 @@ last_updated: 2026-04-22
 
 Blocker > 0 时，须将失败项**逐条**转化为对 `数仓设计.md`、`src/*_DDL.sql`、`src/{表名}_etl.sql` 的可执行修改说明；修正责任：**dw-model**（结构/设计）、**dw-dev**（ETL/查询）。
 
-## 落地后提示
-
-- 列出已写审查报告路径
-- 说明通过 / 不通过结论
-- 不通过时列出待修正项
-
 ## 审查清单
 
 详见 [checklist-modeling.md](../../templates/checklist-modeling.md)。

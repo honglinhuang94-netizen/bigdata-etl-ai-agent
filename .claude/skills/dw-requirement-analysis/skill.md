@@ -40,14 +40,6 @@ last_updated: 2026-04-22
 - **禁止**：未确认口径歧义时默认已解决
 - **禁止**：直接读取 PDF/Word/Excel/PPT 等二进制文件，须用 **document-skills** 提取（见根 `CLAUDE.md`）
 
-## 建议性提示（主控可参考）
-- 建表语句（CREATE TABLE）是建模的核心物理依据，Step 6.6 必须完整提取字段名、类型、长度、可空、默认值、主键、注释
-- 指标须区分原子指标与派生指标；派生指标标注"前端计算"时不进 ETL
-- 存量资产核验（Step 6.5）用 `data-asset-search` 批量验表
-- 报告落地后引导确认；全 [已确认] = 完整准入
-
----
-
 ## T0：附件 → `需求原始内容.md`（唯一权威规则）
 
 > 本节为 T0（附件提取）的**唯一权威定义**。`agent-dw-requirement.md`、`agent-dw-orchestrator.md`、`CLAUDE.md` 均只引用本节，不重复定义。

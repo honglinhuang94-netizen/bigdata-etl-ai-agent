@@ -70,10 +70,6 @@ last_updated: 2026-04-22
 
 **前提**：设计文档已约定同步方案。MC→HOLO 外表；Hive→SR 抽数。落地 `docs/{需求}/src/查询.sql`，维表关联 + `WITH`（与 ODPS 强约束一致）。
 
-## 落地后提示
-
-列出已写脚本路径。
-
 ## SQL 纪律（摘要）
 
 完整约定见 [dw-common.md](../../rules/dw-common.md)；与 **dw-model** 共用同一套命名与分层规范。
