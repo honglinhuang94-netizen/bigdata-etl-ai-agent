@@ -37,6 +37,23 @@ color: purple
 
 > 确认话术模板以 **[dw-workflow.md §6](../rules/dw-workflow.md)** 为唯一定义，本文件不重复。
 
+### 跨域预警（T1.5）
+
+**触发条件**：T1 完成进入 T2 前，检测到业务域数量 > 1
+
+**预警内容**：
+```
+⚠️ 警告：当前需求涉及多个业务域（{领域列表}）。
+各业务域 DDL 将分别落地到对应的文件：
+  - 营销/售后 → MC_DDL.sql / HOLO_DDL.sql
+  - 其它域 → HIVE_DDL.sql / STARROCKS_DDL.sql
+是否继续？
+```
+
+**后续动作**：
+- 用户回复"继续" → 进入 T2
+- 用户有异议 → 停在 T1.5，待用户确认后继续
+
 ---
 
 ## 需求接入与分派
@@ -55,7 +72,8 @@ color: purple
 |--------|-----------|----------|------------------------------|------|------------------|
 | **T0** | `agent_dw_requirement` | `agent-dw-requirement.md` | **document-skills** + 写入仓库；细则见 `dw-requirement-analysis/skill.md §T0` | 已确定 `docs/{需求}/` | `docs/{需求}/需求原始内容.md`（**禁止** Read 二进制附件） |
 | T1 | `agent_dw_requirement` | 同上 | `/dw-requirement-analysis`；必要时 `/data-asset-search` | **T0 已完成** | `需求分析报告.md` 等 |
-| T2 | `agent_dw_requirement` | 同上 | `/dw-requirement-review` | T1 已落盘 | `需求分析审查.md`（Blocker=0 可进 T3） |
+| **T1.5** | **跨域预警检测** | — | T1 完成后、T2 开始前，检测需求分析报告中涉及的**业务域缩写**数量，若 > 1 则输出预警并等待用户确认"继续" | T1 已落盘 | 预警输出（无文件产物） |
+| T2 | `agent_dw_requirement` | 同上 | `/dw-requirement-review` | T1.5 预警已确认 | `需求分析审查.md`（Blocker=0 可进 T3） |
 | T3 | `agent_dw_model` | `agent-dw-model.md` | `/dw-model`；技能 **`dw-model`** | [dw-workflow §1](../rules/dw-workflow.md) 准入 | `数仓设计.md`、`src/*_DDL.sql`（按业务域 2 个） |
 | T4 | `agent_dw_review` | `agent-dw-review.md` | `/dw-review` **DDL设计审查** | T3 已落盘 | `审查报告.md` 更新 |
 | T5 | `agent_dw_dev` | `agent-dw-dev.md` | `/dw-dev`；技能 **`dw-dev`** | 设计与 DDL、DDL设计审查闭环（推荐 0 Blocker） | `*_etl.sql`、`查询.sql` |
