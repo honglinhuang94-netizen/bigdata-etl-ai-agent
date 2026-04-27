@@ -1,27 +1,18 @@
 # 数仓协作单一入口（Canonical Reference）
 
-## 本文定位（必读）
-
-**本文档为元数据索引层**，负责管理路径、命令映射、产物目录、模板路径、依赖与确认节点等元数据的**唯一数据源表**。
-
-**流程政策（准入条件、审查闭环、门禁规则等）由 [dw-workflow.md](./dw-workflow.md) 自行管理**，不受本文档管辖。
-
-**技能版本不在此集中维护**：各技能/命令的 `version` 与 `last_updated` 以对应 `skill.md` / `commands/*.md` 文件头为准；以 git log 追溯变更历史。
-
-- `CLAUDE.md`、各 `skill.md` **禁止**重复维护与本文件同构的表格；应改为引用：`.claude/rules/dw-canonical.md`。
-- 修改审查规则 ID 与分阶段范围 → 只改 [dw-review-rules.md](./dw-review-rules.md)。
-- 修改分层/命名/SQL 口径 → 只改 [dw-common.md](./dw-common.md)。
-- 修改路径、命令映射 → **只改本文件**。
+> 元数据索引层：路径、命令映射、产物目录、模板路径、依赖与确认节点。
+> 流程政策（准入、审查闭环、门禁）由 [dw-workflow.md](./dw-workflow.md) 管理。
+> 技能版本以对应 `skill.md` / `commands/*.md` 文件头为准。
 
 ---
 
-## 长文规范导航（条文不在此重复）
+## 长文规范导航
 
 | 主题 | 文件 |
 |------|------|
-| 流程政策（建模准入、草案、产物先行、审查闭环、技能触发优先级） | [dw-workflow.md](./dw-workflow.md) →「流程政策」 |
+| 流程政策（建模准入、草案、产物先行、审查闭环、技能触发优先级） | [dw-workflow.md](./dw-workflow.md) |
 | 需求分析：新表第十章、待确认清单与格式 | [dw-requirement-supplement.md](./dw-requirement-supplement.md) |
-| 审查规则 ID（Blocker / Warning）与**分阶段审查** | [dw-review-rules.md](./dw-review-rules.md)（第一节） |
+| 审查规则 ID（Blocker / Warning）与分阶段审查 | [dw-review-rules.md](./dw-review-rules.md) |
 | 分层架构、命名、SQL、DQC、存量 ALTER 等 | [dw-common.md](./dw-common.md) |
 
 ---

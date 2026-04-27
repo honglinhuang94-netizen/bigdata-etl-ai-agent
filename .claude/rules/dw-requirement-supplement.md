@@ -1,9 +1,7 @@
 # 需求分析补充规范（新表物理依据）
 > version: 0.2.0
 > last_updated: 2026-04-18
-> 适用：`dw-requirement-analysis` 技能执行时须遵守；**门禁与草案**以 [dw-workflow.md](./dw-workflow.md)「流程政策 §1 准入条件」为唯一依据，本文仅作新表物理依据补充。
-
-技能正文仅保留步骤索引；**细则、检查清单、表格示例** 以 [dw-requirement-confirmation.md](./dw-requirement-confirmation.md) 为准。
+> 适用：`dw-requirement-analysis` 技能；门禁与草案以 [dw-workflow.md](./dw-workflow.md) §1 准入条件为准。
 
 ---
 

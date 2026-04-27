@@ -2,15 +2,14 @@
 
 > **version**: 0.4.4
 > **last_updated**: 2026-04-22
-> **协作索引**：[dw-canonical.md](./dw-canonical.md)。**规则正文数据源**：[dw-common.md](./dw-common.md)。
-> 适用范围：**`dw-review`** 技能、`modeling-review-report.md` 报告填写、`checklist-modeling.md` 自检。
-> 说明：**严重项 = Blocker**；**警告项 = Warning**。本文件仅含规则 ID、条款映射、检查逻辑、阶段适用性。Blocker 定义来源见 [dw-workflow.md](./dw-workflow.md) **§7.3 Blocker 定义来源**。
+> 适用范围：**`dw-review`** 技能、`modeling-review-report.md` 报告填写。
+> **严重项 = Blocker**；**警告项 = Warning**。规则正文数据源：[dw-common.md](./dw-common.md)；Blocker 定义来源见 [dw-workflow.md](./dw-workflow.md) §7.3。
 
 ---
 
 ## 一、规则ID与条款映射
 
-> **规则正文**以 `dw-common.md` 各条款为唯一数据源，本表仅做映射与分级。
+> 规则正文以 `dw-common.md` 各条款为唯一数据源，本表仅做映射与分级。
 
 ### Blocker（严重项，触发即审查不通过）
 

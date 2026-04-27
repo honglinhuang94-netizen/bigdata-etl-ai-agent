@@ -2,9 +2,8 @@
 
 > **version**: 0.1.1
 > **last_updated**: 2026-04-18
-> **协作索引**：[dw-canonical.md](./dw-canonical.md)。**规则正文数据源**：[dw-requirement-supplement.md](./dw-requirement-supplement.md)。
 > 适用范围：`dw-requirement-review` 技能、`requirement-review-report.md` 报告填写。
-> 说明：**严重项 = Blocker**；**警告项 = Warning**。本文件仅含规则 ID、条款映射、检查逻辑。Blocker 定义来源见 [dw-workflow.md](./dw-workflow.md) **§7.3 Blocker 定义来源**。
+> **严重项 = Blocker**；**警告项 = Warning**。规则正文数据源：[dw-requirement-supplement.md](./dw-requirement-supplement.md)；Blocker 定义来源见 [dw-workflow.md](./dw-workflow.md) §7.3。
 
 ---
 
