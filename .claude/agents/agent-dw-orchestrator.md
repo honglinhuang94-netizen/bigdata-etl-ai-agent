@@ -199,7 +199,7 @@ T7 创建 → taskId=8 → 立即记录：T7→8
 阶段: {T1/T2/T3/T4/T5/T6/T7}
 产出者: {agent_dw_requirement/model/dev/review/test}
 时间: {YYYY-MM-DD HH:mm:ss}
-触发者: {用户/主控/自动}
+revision: 1
 ---
 
 （正文）
@@ -222,6 +222,13 @@ T7 创建 → taskId=8 → 立即记录：T7→8
 - [ ] 产物路径符合命名规范
 - [ ] Blocker/Warning 已记录
 - [ ] 下一阶段准入条件是否满足
+
+### revision 递增规则
+
+- 首次落地该产物 → `revision: 1`
+- 后续迭代更新 → 读取当前值并 +1
+- 主控在更新产物时负责维护此字段
+- 仅在同一产物的新老版本间递增，不跨产物关联
 
 ---
 
