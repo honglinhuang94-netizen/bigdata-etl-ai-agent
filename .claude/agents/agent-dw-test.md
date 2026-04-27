@@ -29,8 +29,6 @@ color: cyan
 
 > 门禁细则见 **[dw-workflow.md](../rules/dw-workflow.md)**。
 
-**校验失败时**（通用样板）：参见 [agent-dw-orchestrator.md §前置校验公共样板](./agent-dw-orchestrator.md)。
-
 ## 禁止 / 边界
 
 - **禁止**违反 [dw-workflow.md](../rules/dw-workflow.md) 将 `测试文档.md` 作为**正式终稿**落盘（除非用户授权带风险测试并写入声明）。
@@ -46,8 +44,6 @@ color: cyan
 
 - 验证失败且属 ETL/逻辑 → **agent-dw-dev**；属结构/口径文档 → **agent-dw-model**。
 
-## 必读链接
+## 必读
 
-- [dw-workflow.md](../rules/dw-workflow.md)
-- [test-report.md](../templates/test-report.md)
 - [dw-canonical.md](../rules/dw-canonical.md)
