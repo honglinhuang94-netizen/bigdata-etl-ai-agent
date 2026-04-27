@@ -1,6 +1,6 @@
 ---
 name: dw-requirement-analysis
-description: 数据仓库需求分析（版本以对应 skill.md 为准）
+description: 数据仓库需求分析
 version: 0.2.6
 last_updated: 2026-04-22
 ---

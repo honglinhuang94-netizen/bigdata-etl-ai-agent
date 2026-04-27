@@ -3,7 +3,7 @@
 > version: 0.3.0
 > last_updated: 2026-04-14
 
-> **协作索引**：[dw-canonical.md](../rules/dw-canonical.md)。**规则 ID 唯一数据源**：[dw-review-rules.md](../rules/dw-review-rules.md)（**§四 分阶段**）。下列表格填写时须使用该文件中的规则 ID，勿自造编号。
+> **协作索引**：[dw-canonical.md](../rules/dw-canonical.md)。**规则 ID 唯一数据源**：[dw-review-rules.md](../rules/dw-review-rules.md)。下列表格填写时须使用该文件中的规则 ID，勿自造编号。
 
 ## 一、审查概要
 - **审查阶段**: [DDL设计审查（结构与设计） / ETL查询审查（实现全量）]
@@ -21,7 +21,7 @@
 
 ## 二、留待ETL查询审查（仅DDL设计审查报告必填）
 
-> 若本次为**DDL设计审查**：须列出 **dw-review-rules §4.1** 要求留待ETL查询审查的规则 ID（如 D-01、D-03、F-05、Q-01 等），不得留空不写。  
+> 若本次为**DDL设计审查**：须列出 **dw-review-rules** 要求留待ETL查询审查的规则 ID（如 D-01、D-03、F-05、Q-01 等），不得留空不写。  
 > 若本次为**ETL查询审查**：可写「不适用」或删除本节。
 
 | 规则ID | 说明 |
@@ -31,7 +31,7 @@
 ---
 
 ## 三、严重失败项 (Blocker)
-> 对应 `dw-review-rules.md` **第一节**各规则 ID（**DDL设计审查** 按 §4.1 子集执行并列出「留待ETL查询审查」项）。**DDL设计审查** 通过后进入 **dw-dev**；**ETL查询审查** 通过后进入 **dw-test**。
+> 对应 `dw-review-rules.md` **第一节**各规则 ID（**DDL设计审查** 按分阶段要求执行并列出「留待ETL查询审查」项）。**DDL设计审查** 通过后进入 **dw-dev**；**ETL查询审查** 通过后进入 **dw-test**。
 
 | 规则ID | 检查项 | 发现问题 | 修正建议 |
 |-------|-------|---------|---------|
@@ -52,7 +52,7 @@
 
 > **规则正文唯一数据源**：[dw-review-rules.md](../rules/dw-review-rules.md) §一（Blocker）/ §二（Warning）。**规则ID 完整列表**见该文件第一节/第二节，勾选时以该文件为准。
 >
-> DDL设计审查仅执行 `dw-review-rules.md §4.1` 规定的子集；ETL查询审查执行全量。不得在本文重写规则正文。
+> DDL设计审查仅执行 `dw-review-rules.md` 规定的分阶段子集；ETL查询审查执行全量。不得在本文重写规则正文。
 
 本节勾选参考 `dw-review-rules.md` §三「审查执行逻辑」，按以下维度分组快速定位：
 
@@ -76,10 +76,10 @@
 
 ## 六、verify-fix 最小附页（**仅审查模式 = verify-fix 时必填**）
 
-> 流程政策见 [dw-workflow.md](../rules/dw-workflow.md) **§3.1**；规则见 [dw-review-rules.md](../rules/dw-review-rules.md) **§4.5**。本节为**正式门禁**组成部分，须写入 `docs/{需求}/审查报告.md`。
+> 流程政策见 [dw-workflow.md](../rules/dw-workflow.md)；规则见 [dw-review-rules.md](../rules/dw-review-rules.md)。本节为**正式门禁**组成部分，须写入 `docs/{需求}/审查报告.md`。
 
 - **关联全量基线**：本阶段**首次 full** 的日期/对话标识（可选）+ **同阶段** 已确认。
-- **未做事项声明（一行）**：本轮**未**重跑 `dw-review-rules` §四 全表，仅核验下列 Blocker。
+- **未做事项声明（一行）**：本轮**未**重跑 `dw-review-rules` §三 全表，仅核验下列 Blocker。
 
 | 规则ID | 上轮问题摘要 | 核验结论 | 证据（路径 + 片段或行号） |
 |--------|--------------|----------|---------------------------|

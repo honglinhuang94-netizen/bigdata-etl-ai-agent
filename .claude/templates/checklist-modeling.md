@@ -2,7 +2,7 @@
 
 > version: 0.2.0
 > last_updated: 2026-04-14
->
+
 > **协作索引**：[dw-canonical.md](../rules/dw-canonical.md)。**规则正文唯一数据源**：[dw-common.md](../rules/dw-common.md)。**规则ID与审查阶段**：[dw-review-rules.md](../rules/dw-review-rules.md) §一/§二。
 > **说明**：本清单为快速勾选参考，勾选依据以 `dw-review-rules.md` 条款映射为准；禁止重写规则正文。
 
@@ -24,7 +24,6 @@
 ## 字段与审计规范
 
 - [ ] F-01: 所有表包含 `etl_update_time`（etl_create_time 按需使用）（dw-common.md §三.3）
-- [ ] F-02: 所有表包含 `is_deleted` 逻辑删除位，默认 0（dw-common.md §三.3）
 - [ ] P-01: 分区字段须为 `part_ymd` / `part_ym` / `part_yw`（dw-common.md §五）
 - [ ] F-06: 日期类字段（_dt）须 string(yyyyMMdd)，禁止 date/int（dw-common.md §三.4）
 - [ ] F-07: 时间戳类字段（_tm）须 datetime/timestamp，禁止 varchar/string（dw-common.md §三.4）

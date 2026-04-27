@@ -1,6 +1,6 @@
 ---
 name: dw-model
-description: 数仓建模—设计与按业务域条件化的 DDL（版本以对应 skill.md 为准）
+description: 数仓建模—设计与按业务域条件化的 DDL
 version: 0.2.2
 last_updated: 2026-04-22
 ---

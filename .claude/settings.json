@@ -1,7 +1,23 @@
 {
   "permissions": {
     "allow": [
-      "Python .claude/skills/**/*"
+      "Bash(git checkout:*)",
+      "Bash(git pull:*)",
+      "Bash(git fetch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(pandoc:*)",
+      "Bash(python:*)",
+      "Bash(mkdir -p:*)",
+      "Bash(cp:*)",
+      "Bash(ls:*)",
+      "Bash(echo:*)",
+      "mcp__MiniMax__understand_image",
+      "mcp__MiniMax__web_search",
+      "WebFetch(domain:help.aliyun.com)",
+      "WebFetch(domain:github.com)",
+      "Bash(unzip:*)"
     ]
   }
 }

@@ -1,7 +1,5 @@
 # {需求名称} — 任务计划
 
-> version: 0.3.0
-> last_updated: {timestamp}
 > 需求目录：`docs/{需求名称}/`
 
 ---

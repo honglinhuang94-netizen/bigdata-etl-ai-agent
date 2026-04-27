@@ -1,7 +1,5 @@
 # 主控子代理链 — 可复用提示模板
 
-> version: 0.2.0
-> last_updated: 2026-04-21
 > 用途：多份需求仅文档不同、流程相同时，每次只改【需求目录名】与【附件或说明】
 
 ---
@@ -39,8 +37,9 @@
 |------|------------|----------|------|
 | T0 | agent_dw_requirement | - | 需求原始内容.md |
 | T1 | agent_dw_requirement | T0 | 需求分析报告.md |
-| T2 | agent_dw_model | T1(0 Blocker) | 数仓设计.md + DDL |
-| T3 | agent_dw_review | T2 | 审查报告.md |
-| T4 | agent_dw_dev | T3(0 Blocker) | ETL.sql + 查询.sql |
-| T5 | agent_dw_review | T4 | 审查报告.md |
-| T6 | agent_dw_test | T5(0 Blocker) | 测试文档.md |
+| T2 | agent_dw_requirement | T1(0 Blocker) | 需求分析审查.md |
+| T3 | agent_dw_model | T2(0 Blocker) | 数仓设计.md + DDL |
+| T4 | agent_dw_review | T3 | 审查报告.md |
+| T5 | agent_dw_dev | T4(0 Blocker) | ETL.sql + 查询.sql |
+| T6 | agent_dw_review | T5 | 审查报告.md |
+| T7 | agent_dw_test | T6(0 Blocker) | 测试文档.md |

@@ -1,6 +1,6 @@
 ---
 name: dw-requirement-review
-description: 数仓需求分析审查（版本以对应 skill.md 为准）
+description: 数仓需求分析审查
 version: 0.1.1
 last_updated: 2026-04-22
 ---

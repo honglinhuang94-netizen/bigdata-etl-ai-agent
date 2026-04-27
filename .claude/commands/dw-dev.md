@@ -1,6 +1,6 @@
 ---
 name: dw-dev
-description: 数仓开发—ETL 与加速层查询（版本以对应 skill.md 为准）
+description: 数仓开发—ETL 与加速层查询
 version: 0.1.3
 last_updated: 2026-04-22
 ---
