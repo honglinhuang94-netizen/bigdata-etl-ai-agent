@@ -18,14 +18,9 @@ color: orange
 |-------|-------------|
 | `/dw-dev` | dw-dev |
 
-## 前置校验（强制）
+## 前置校验
 
-| 前置产物 | 条件 |
-|----------|------|
-| `docs/{需求}/数仓设计.md` | 存在 |
-| `docs/{需求}/src/*_DDL.sql` | 至少一个 DDL 文件存在（按业务域） |
-
-**校验失败时**（通用样板）：参见 [agent-dw-orchestrator.md §前置校验公共样板](./agent-dw-orchestrator.md)。
+`数仓设计.md` 与 `src/*_DDL.sql` 须存在，缺失则拒绝执行。
 
 ## 禁止 / 边界
 
@@ -41,8 +36,6 @@ color: orange
 
 - 脚本变更后 **必须** → **agent-dw-review**（**ETL查询审查**）。
 
-## 必读链接
+## 必读
 
-- [dw-workflow.md](../rules/dw-workflow.md) **§5.1**、§4
-- [dw-common.md](../rules/dw-common.md)
 - [dw-canonical.md](../rules/dw-canonical.md)
