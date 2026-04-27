@@ -4,7 +4,7 @@ description: |
   数仓规范审查技能（覆盖设计、DDL、ETL、查询，不限于「建模」）。
   分阶段：DDL设计审查（DDL 落地后默认）= 结构与设计门禁；ETL查询审查（ETL/查询就绪后）= 全量规则。
   模式：full（全量）与 verify-fix（仅复核已记录 Blocker）。
-  规则 ID、阶段适用性、模式定义的唯一数据源：dw-review-rules.md + dw-workflow.md §3.1。
+  规则 ID、阶段适用性、模式定义的唯一数据源：dw-review-rules.md + dw-workflow.md。
 version: "0.4.2"
 last_updated: 2026-04-22
 ---
@@ -46,7 +46,7 @@ last_updated: 2026-04-22
 1. 用户明确说「全量审查」「ETL查询审查」「含 ETL 审查」→ **ETL查询审查**。
 2. 目录下**尚无**任何 `src/*_etl.sql` 且用户仅「检查规范」→ **DDL设计审查**。
 3. 已有 ETL/查询且用户仅说「检查规范」→ **默认ETL查询审查**。
-4. **dw-model** 自动触发 → **始终DDL设计审查**。
+4. 仅有 `src/*_DDL.sql` 且无 ETL/查询脚本时 → **DDL设计审查**（产物落地后由主控判断进入哪阶段审查）。
 
 落地 `审查报告.md` 时须在 **审查概要** 标明 **审查阶段** 与 **审查模式（full / verify-fix）**。
 

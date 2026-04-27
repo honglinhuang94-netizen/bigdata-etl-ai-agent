@@ -1,93 +1,94 @@
-# bigdata-etl-ai-agent
+# 数仓智能建设系统
 
+> 支持中文自然语言交互的数仓建设助手，覆盖需求分析 → 建模 → 开发 → 审查 → 测试全流程。
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## 系统架构
 
 ```
-cd existing_repo
-git remote add origin https://git.transsion.com/bigdata/EDW/bigdata-etl-ai-agent.git
-git branch -M master
-git push -uf origin master
+T0 需求提取  →  T1 需求分析  →  T2 需求审查
+                                        ↓
+T3 建模设计  →  T4 DDL设计审查  →  T5 ETL开发  →  T6 ETL查询审查  →  T7 测试验证
 ```
 
-## Integrate with your tools
+| 阶段 | 产物 | 技能 |
+|------|------|------|
+| T0 | `需求原始内容.md` | document-skills |
+| T1 | `需求分析报告.md` | `/dw-requirement-analysis` |
+| T2 | `需求分析审查.md` | `/dw-requirement-review` |
+| T3 | `数仓设计.md` + `src/*_DDL.sql` | `/dw-model` |
+| T4 | `审查报告.md`（DDL设计审查） | `/dw-review` |
+| T5 | `src/*_etl.sql` + `src/查询.sql` | `/dw-dev` |
+| T6 | `审查报告.md`（ETL查询审查） | `/dw-review` |
+| T7 | `测试文档.md` | `/dw-test` |
 
-- [ ] [Set up project integrations](http://10.132.253.92/bigdata/EDW/bigdata-etl-ai-agent/-/settings/integrations)
+## 快速开始
 
-## Collaborate with your team
+### 方式一：发送需求文档
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+```
+1. 将需求文档（PDF/Word/Excel）放入 docs/{需求名}/ 目录
+2. 执行 /dw-requirement-analysis
+3. 执行 /dw-requirement-review（Blocker=0 后进入建模）
+4. 执行 /dw-model
+   ...
+```
 
-## Test and Deploy
+### 方式二：直接描述需求
 
-Use the built-in continuous integration in GitLab.
+```
+帮我做一个销售主题的数仓设计，需要包含订单、客户、商品维度
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### 方式三：搜索已有表
 
-***
+```
+帮我搜索 ods_ass 开头的表
+```
 
-# Editing this README
+## 核心命令
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+| 命令 | 说明 |
+|------|------|
+| `/dw-requirement-analysis` | 需求分析（PDF/Word/Excel → 结构化报告） |
+| `/dw-requirement-review` | 需求审查（完整性、口径、DDL 提取） |
+| `/dw-model` | 建模设计（输出数仓设计.md + 分环境 DDL） |
+| `/dw-dev` | ETL 开发（加工 SQL、加速层查询） |
+| `/dw-review` | 规范审查（DDL设计审查 / ETL查询审查） |
+| `/dw-test` | 测试验证（测试文档、回归、对账） |
+| `/data-asset-search` | 数据资产搜索（Hive/ODPS 表查找） |
+| `/dw-orc` | 多需求主控调度 |
 
-## Suggestions for a good README
+## 业务域与数据源
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+| 业务域 | 数据源 | 加速层 |
+|--------|--------|--------|
+| 营销、售后 | MaxCompute（ODPS） | Hologres |
+| 其它（财务、供应链等） | Hive | StarRocks |
 
-## Name
-Choose a self-explaining name for your project.
+## 关键文件索引
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+| 文件 | 说明 |
+|------|------|
+| `.claude/rules/dw-canonical.md` | 元数据入口（命令映射、产物目录、模板路径） |
+| `.claude/rules/dw-workflow.md` | 流程政策（准入、审查闭环、门禁） |
+| `.claude/rules/dw-common.md` | 通用规范（分层、命名、SQL、DQC） |
+| `.claude/rules/dw-review-rules.md` | 规范审查规则（Blocker/Warning ID） |
+| `.claude/agents/agent-dw-orchestrator.md` | 主控 Agent（任务路由、阶段推进） |
+| `docs/superpowers/specs/` | 设计规格文档 |
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## 产物规范
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+所有交付物落在 `docs/{需求名}/` 目录下，详见 [dw-canonical.md](./.claude/rules/dw-canonical.md) §产物目录。
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## 规范体系
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+- **分层规范**：ODS → DIM → DWD → DWS → DM → 加速层，禁止跨层反向读取
+- **命名规范**：小写英文字母+下划线，禁用拼音/大写/SQL关键字
+- **审查模式**：`full`（全量首次审查） / `verify-fix`（Blocker 收敛验证）
+- **门禁规则**：Blocker=0 才可进入下一阶段
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## 更多信息
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- 系统介绍：`/dw-intro`
+- 详细流程政策：[.claude/rules/dw-workflow.md](./.claude/rules/dw-workflow.md)
+- 通用技术规范：[.claude/rules/dw-common.md](./.claude/rules/dw-common.md)

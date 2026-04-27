@@ -26,17 +26,48 @@
 
 ---
 
+## 命名约定速查（三分法）
+
+> 三套命名体系各司其职，禁止混用。
+
+| 场景 | 格式 | 示例 | 用途 |
+|------|------|------|------|
+| **Agent type**（`Agent(...)` / `claude --agent` 参数） | `agent_dw_*`（下划线） | `Agent(agent_dw_model)` | 委派任务时使用 |
+| **Agent 说明文件** | `agent-dw-*.md`（连字符） | `agent-dw-model.md` | 给人读的文档，**不是** type |
+| **Skill / Slash 命令** | `dw-*` / `/dw-*` | `/dw-model`、`dw-review` | 子代理内部调用，**禁止**当作 Agent type |
+
+**正确用法示例**：
+```text
+# 委派任务 → 用 Agent type（agent_dw_*）
+Agent(agent_dw_model)
+
+# 在对话中执行 → 用 Slash 命令（/dw-*）
+/dw-model
+
+# 查看文档 → 读 agent-dw-*.md
+```
+
+**常见错误**：
+- ❌ `Agent(agent-dw-model)` — 文件名不是 type
+- ❌ `/agent_dw_model` — Slash 不支持 agent_ 前缀
+- ✅ `/dw-review`（技能）或 `Agent(agent_dw_review)`（委派）
+
+---
+
 ## Slash 命令与技能映射（唯一表）
 
 | 命令（Claude Code） | 技能 `name` | 说明 |
 |---------------------|-------------|------|
 | `/data-asset-search` | data-asset-search | 数据资产搜索（Hive/ODPS） |
+| `/image-extract` | image-extract | 图片文字提取 |
+| `/sql-lookup` | sql-lookup | SQL Lookup |
 | `/dw-requirement-analysis` | dw-requirement-analysis | 需求分析 |
 | `/dw-requirement-review` | dw-requirement-review | 需求分析审查（完整性/口径/DDL/计算层级） |
 | `/dw-model` | dw-model | 数仓建模（设计与 `src/*_DDL.sql`） |
 | `/dw-dev` | dw-dev | 数仓开发（ETL、`查询.sql`、加速层 SQL） |
 | `/dw-test` | dw-test | 数仓测试（`测试文档.md`、回归/对账） |
-| `/dw-review` | dw-review | 规范审查（**DDL设计审查**/ **ETL查询审查**；模式 **full** / **verify-fix**，见 `dw-workflow` §3.1 审查与修正闭环） |
+| `/dw-review` | dw-review | 规范审查（**DDL设计审查**/ **ETL查询审查**；模式 **full** / **verify-fix**，见 `dw-workflow` 审查与修正闭环） |
+| `/dw-intro` | dw-intro | 数仓智能建设系统介绍 |
 | `/dw-orc` | — | **非技能**：主控子代理链**可复用编排**（Read 模板 `.claude/templates/orchestrator-pipeline-prompt.md`，按用户填入需求目录与附件） |
 
 ### Slash 命令文件（`.claude/commands/*.md`）
