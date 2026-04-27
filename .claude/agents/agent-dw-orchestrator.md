@@ -159,13 +159,9 @@ T7 创建 → taskId=8 → 立即记录：T7→8
 
 ---
 
-## 前置校验公共样板（被各子 agent 引用）
+## 前置校验公共样板
 
-所有子 agent 的「前置校验失败时」遵循统一样板：
-
-1. **输出固定话术**：`前置产物缺失：{路径}，请补充后重试`
-2. **不调用技能**，等待用户补充。
-3. **同步更新 TodoWrite**：将当前任务状态改为 `pending`（含阻塞说明）；如使用 `task_plan.md`，则标注该任务状态为 `[阻塞]`。
+各子 agent 前置校验失败时遵循统一样板：输出固定话术 `前置产物缺失：{路径}，请补充后重试`，不调用技能，等待用户补充，同步更新 TodoWrite 状态为 `pending`（含阻塞说明）。
 
 ---
 
@@ -330,7 +326,7 @@ revision: 1
 | 检查规范、DDL设计审查/二审查 | `agent_dw_review`（内部 `/dw-review`） |
 | 测试、对账、测试文档 | `agent_dw_test`（内部 `/dw-test`） |
 
-## 必读链接
+## 必读
 
 - [dw-canonical.md](../rules/dw-canonical.md)
-- [dw-workflow.md](../rules/dw-workflow.md)「流程政策」全文
+- [dw-workflow.md](../rules/dw-workflow.md)
