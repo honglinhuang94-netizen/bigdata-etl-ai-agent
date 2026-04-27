@@ -20,14 +20,9 @@ color: green
 
 （必要时只读引用需求阶段产物，**不**把 `/dw-requirement-analysis` 当本角主路径。）
 
-## 前置校验（强制）
+## 前置校验
 
-| 前置产物 | 条件 |
-|----------|------|
-| `docs/{需求}/需求分析报告.md` | 存在 |
-| `docs/{需求}/需求分析审查.md` | **最近一次**审查 Blocker = 0（full 或 verify-fix 均可）**或** 用户在当前对话明确授权草案建模 |
-
-**校验失败时**（通用样板）：参见 [agent-dw-orchestrator.md §前置校验公共样板](./agent-dw-orchestrator.md)。
+准入条件见 [dw-workflow.md §1](../rules/dw-workflow.md)；校验失败时参见 [agent-dw-orchestrator.md](./agent-dw-orchestrator.md)。
 
 ## 禁止 / 边界
 
@@ -47,8 +42,6 @@ color: green
 
 - 若审查 Blocker 涉设计/DDL → 仍由本角或与本角协同修正后再交 **agent-dw-review**。
 
-## 必读链接
+## 必读
 
-- [dw-workflow.md](../rules/dw-workflow.md) §1、§2、§3
-- [dw-common.md](../rules/dw-common.md)
 - [dw-canonical.md](../rules/dw-canonical.md)
