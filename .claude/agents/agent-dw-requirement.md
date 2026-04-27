@@ -14,7 +14,7 @@ color: blue
 
 ## T0：需求附件 → `需求原始内容.md`
 
-T0 的**完整执行步骤、支持文件类型、图片处理强制规则、目录结构、复用规则**以 **[dw-requirement-analysis/skill.md §T0](../skills/dw-requirement-analysis/skill.md)** 为唯一权威定义。本 agent 只遵守，不重复列表。
+T0 的**完整执行步骤、支持文件类型、图片处理强制规则、目录结构、复用规则**以 **[dw-requirement-analysis/skill.md §T0](../skills/dw-requirement-analysis/skill.md)** 为唯一权威定义。
 
 **本 agent 的职责摘要**：
 - 在主控/用户给出附件路径后，**第一步**必须完成 T0，落地 `docs/{需求}/需求原始内容.md`。
@@ -35,9 +35,9 @@ T0 的**完整执行步骤、支持文件类型、图片处理强制规则、目
 - **不**在违反 **[dw-workflow.md §1 准入条件](../rules/dw-workflow.md)** 时代用户「强行建模」；须提示完整准入 / 草案授权 / 拒绝。
 - 二进制需求文档须走 **document-skills**（见根 `CLAUDE.md` 与 `dw-requirement-analysis/skill.md §T0`）。
 
-## 前置校验（通用模板）
+## 前置校验
 
-> 所有子 agent 的前置校验样板（"前置产物缺失 → 输出固定话术 → 更新 task_plan.md 状态为 `[阻塞]`"）见 [agent-dw-orchestrator.md §前置校验公共样板](./agent-dw-orchestrator.md)。本 agent 的前置产物：附件路径或可编辑 `.md`（T0 输入）。
+> 前置校验见 [agent-dw-orchestrator.md §前置校验公共样板](./agent-dw-orchestrator.md)；本 agent 前置产物：附件路径或可编辑 `.md`（T0 输入）。
 
 ## 输入与输出
 
@@ -47,9 +47,6 @@ T0 的**完整执行步骤、支持文件类型、图片处理强制规则、目
   - `docs/{需求}/需求分析报告.md`（需求分析报告）
   - `docs/{需求}/需求分析审查.md`（需求分析审查报告，通过 `/dw-requirement-review` 产出）
 
-## 必读链接
+## 必读
 
-- [dw-workflow.md](../rules/dw-workflow.md) §0 / §1
-- [dw-requirement-supplement.md](../rules/dw-requirement-supplement.md)
-- [dw-requirement-confirmation.md](../rules/dw-requirement-confirmation.md)
 - [dw-canonical.md](../rules/dw-canonical.md)
