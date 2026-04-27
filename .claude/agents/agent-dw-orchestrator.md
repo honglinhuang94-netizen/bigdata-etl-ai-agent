@@ -71,15 +71,30 @@ color: purple
 
 ---
 
-## 任务追踪（TodoWrite）
+## 任务追踪：TodoWrite + task_plan.md 镜像同步
 
-收到需求后，主控**必须**用 Cursor/Claude Code 的 **`TodoWrite`** 工具管理进度。
+主控同时维护两个通道的状态（互为镜像）：
+- **TodoWrite 工具**：实时显示，辅助会话内可视化
+- **task_plan.md 文件**：持久化唯一数据源，退出后可恢复
+
+两者同步更新原则：
+- 主控推进任务时，同时执行 TaskUpdate + 写入 task_plan.md
+- 不允许只更新一个通道
 
 ### 执行原则：一需求 = 一会话
 
 - **同一需求独占一个会话**，TaskList 天然隔离，不与其他需求共用
 - 不同需求开**新会话**分别处理，通过 `docs/{需求}/task_plan.md` 落盘状态
-- 会话退出后 TaskList 丢失，可通过 `task_plan.md` 恢复
+
+### 退出/恢复机制
+
+会话退出：
+  - TodoWrite 工具状态丢失（会话级）
+  - task_plan.md 持久化保留
+
+会话恢复（读取已有需求）：
+  1. 读取 docs/{需求}/task_plan.md
+  2. 按文件内容更新 TodoWrite（重建任务链状态）
 
 ### TaskCreate 双重校验（防止重复）
 
