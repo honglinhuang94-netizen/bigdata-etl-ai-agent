@@ -1,9 +1,11 @@
 # 数据资产搜索：本地数据库凭证
 .claude/skills/data-asset-search/.env
+.claude/skills/sql-lookup/.env
 
 # 本地转换的原始文档（不提交）
 data/
 docs/
+sql_doc/
 
 # Python bytecode
 **/__pycache__/
