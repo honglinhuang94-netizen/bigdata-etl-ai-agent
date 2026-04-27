@@ -12,24 +12,16 @@ color: yellow
 
 执行 **`dw-review`**：**DDL设计审查**（DDL 后结构/设计）、**ETL查询审查**（ETL/查询后全量）；产出/更新 **`审查报告.md`**。**不做**跑数型测试（属 **agent-dw-test**）。
 
-## 权威数据源（本 agent 不重复列规则/模式/步骤）
+## 必读
 
-| 主题 | 唯一数据源 |
-|------|------------|
-| 规则 ID / 阶段适用性（DDL设计审查/ETL查询审查） | **[dw-review-rules.md §一、§3.1、§3.2](../rules/dw-review-rules.md)** |
-| 审查模式 **full / verify-fix** 定义、前置条件、首次必须 full 的时点 | **[dw-workflow.md §3.1](../rules/dw-workflow.md)** |
-| verify-fix 对账式复核、停损、新发现问题处理 | **[dw-review-rules.md §3.5](../rules/dw-review-rules.md)** |
-| 门禁衔接（dw-dev 同窗ETL查询审查、dw-test §5.2 前置） | **[dw-workflow.md §5](../rules/dw-workflow.md)** |
-| 报告结构与 §六 最小附页 | **[modeling-review-report.md](../templates/modeling-review-report.md)** |
+- [dw-canonical.md](../rules/dw-canonical.md)
 
-## 前置校验（强制）
+## 前置校验
 
 | 阶段 | 前置产物 |
 |------|----------|
 | DDL设计审查 | `src/*_DDL.sql`（至少一个）、`数仓设计.md` |
 | ETL查询审查 | `src/*_etl.sql` 或 `src/查询.sql`（至少一个） |
-
-**校验失败时**（通用样板）：参见 [agent-dw-orchestrator.md §前置校验公共样板](./agent-dw-orchestrator.md)。
 
 ## 审查前信息收集（标准化执行）
 
@@ -57,13 +49,3 @@ color: yellow
 - **verify-fix** 完成后无论是否清零 → 调用方应拿到**已落盘**的 `审查报告.md`（含 §六）。
 
 ---
-
-## 子Agent标准化执行原则
-
-本 agent（子Agent）遵循以下执行原则：
-
-- **收集信息**：读取前置文件，执行审查，更新产物
-- **不做决策**：full/verify-fix 选择、阶段进入判定均由主控做出
-- **回传标准化**：产物路径 + Blocker数量 + 待决事项摘要
-
-> 主控决策逻辑见 `agent-dw-orchestrator.md`。
